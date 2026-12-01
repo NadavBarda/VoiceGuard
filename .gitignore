@@ -1,24 +1,12 @@
-# Byte-compiled / optimized / DLL files
+.venv/
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Virtual environments
-venv/
-.venv/
-env/
-
-# Environment variables
-.env
-
-# IDE / Editor
-.vscode/
-.idea/
-
-# Models / Cache / Outputs
-*.pt
-*.pth
-*.bin
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+runs/
+*.onnx
+*.onnx.data
 *.safetensors
-*.wav
-*.mp3
+*.pt
+.DS_Store

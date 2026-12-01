@@ -1,0 +1,20 @@
+{
+  "backbone": "microsoft/deberta-v3-small",
+  "pooling": "lse",
+  "window_size": 50,
+  "stride": 20,
+  "min_window_words": 10,
+  "max_token_length": 156,
+  "speaker_mode": "keep",
+  "holdout_scam_type": null,
+  "best_epoch": 6,
+  "best_composite_score": 0.99162,
+  "best_f1_threshold": 0.5827,
+  "youden_threshold": 0.5827,
+  "high_threshold": 0.6,
+  "low_threshold": 0.437,
+  "consecutive_windows": 2,
+  "cooldown_windows": 2,
+  "hidden_size": 768,
+  "dropout": 0.1
+}
