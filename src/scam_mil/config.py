@@ -13,9 +13,12 @@ class DataConfig(BaseModel):
     dataset_name: str = "BothBosu/scam-dialogue"
     val_ratio: float = Field(default=0.15, gt=0.0, lt=0.5)
     stratify_by: str = "type"
+    deduplicate_train: bool = True
     holdout_scam_type: str | None = None
     speaker_mode: Literal["keep", "strip", "caller_only"] = "keep"
     speaker_tag_dropout: float = Field(default=0.35, ge=0.0, le=1.0)
+    asr_noise_prob: float = Field(default=0.0, ge=0.0, le=1.0)
+    asr_wer: float = Field(default=0.10, ge=0.0, le=0.5)
     stitch_train_prob: float = Field(default=0.25, ge=0.0, le=1.0)
     stitch_benign_control_prob: float = Field(default=0.25, ge=0.0, le=1.0)
     needle_min_words: int = Field(default=45, ge=10)

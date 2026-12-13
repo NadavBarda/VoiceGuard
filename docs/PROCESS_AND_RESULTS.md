@@ -14,7 +14,7 @@ Complete engineering record, mid-training metrics, 3-tier held-out evaluation re
 | **ST6** | 3-Tier Evaluation Suite (Bag, Needle Localization, Faithfulness, HTML/CLI Heatmaps) | ✅ Done | Held-out `test` (`X=50`): `ROC-AUC=1.0000`, `F1=0.9907`, `Raw ASR F1=0.9938`, `Needle WinAUC=0.9830`, `Top-1=99.33%`, `Ctrl FPR=0.31%` |
 | **ST7** | ONNX Export (FP32 + INT8) & Numerical Parity / Latency Benchmark | ✅ Done | FP32 parity `4.77e-6` logit / `8.20e-8` prob; `163.7 MB` `model_int8.onnx` runs in **`9.24 ms/window` on CPU** with `1.0000` ROC-AUC / `0.9936` WinAUC |
 | **ST8** | `StreamingScamDetector` (Rolling Buffer + Hysteresis) & Unified CLI | ✅ Done | Verified on real scam (`#0`), benign (`#200`, `p=0.003`), and mixed benign→scam→benign live stream (`0.0009 → 0.9999 → 0.0014`) |
-| **ST9** | Full Unit Test Suite & End-to-End RTX 3070 Training / Eval / Demo Run | ✅ Done | Final regression `uv run pytest -v`: **`22/22 passed` in `8.07s`** |
+| **ST9** | Full Unit Test Suite & End-to-End RTX 3070 Training / Eval / Demo Run | ✅ Done | Regression suite updated (`23` original + `4` midterm audit unit tests = `27` total) |
 
 ## Engineering Fixes Logged
 

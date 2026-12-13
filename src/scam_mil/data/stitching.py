@@ -176,6 +176,17 @@ def create_stitched_benign_control(
     )
 
 
+def _sample_indices(pool_size: int, count: int, rng: random.Random, without_replacement: bool) -> list[int]:
+    if not without_replacement or pool_size <= 1:
+        return [rng.randrange(pool_size) for _ in range(count)]
+    indices: list[int] = []
+    while len(indices) < count:
+        perm = list(range(pool_size))
+        rng.shuffle(perm)
+        indices.extend(perm)
+    return indices[:count]
+
+
 def build_needle_benchmark(
     records: Sequence[object],
     num_pos: int = 150,
@@ -184,11 +195,14 @@ def build_needle_benchmark(
     speaker_mode: SpeakerMode = "keep",
     needle_min_words: int = 45,
     needle_max_words: int = 110,
+    without_replacement: bool = True,
 ) -> list[StitchedSample]:
     """Deterministically build a held-out needle-in-a-haystack localization benchmark.
 
     Each element of `records` must expose `.dialogue`, `.label`, and `.type`.
     Strictly operates inside the supplied split to prevent data leakage.
+    When `without_replacement=True`, maximizes sample independence across dialogues
+    before cycling (avoiding redundant duplicate draws when `num_pos <= len(pool)`).
     """
     rng = random.Random(seed)
     benign = [(parse_turns(r.dialogue), str(r.type)) for r in records if int(r.label) == 0]
@@ -199,38 +213,75 @@ def build_needle_benchmark(
 
     samples: list[StitchedSample] = []
 
-    for _ in range(num_pos):
-        host_turns, host_type = rng.choice(benign)
-        scam_turns, scam_type = rng.choice(scam)
-        samples.append(
-            create_stitched_scam_dialogue(
-                benign_turns=host_turns,
-                scam_turns=scam_turns,
-                rng=rng,
-                benign_type=host_type,
-                scam_type=scam_type,
-                needle_min_words=needle_min_words,
-                needle_max_words=needle_max_words,
-                speaker_mode=speaker_mode,
+    if without_replacement:
+        pos_host_ids = _sample_indices(len(benign), num_pos, rng, True)
+        pos_scam_ids = _sample_indices(len(scam), num_pos, rng, True)
+        for host_i, scam_i in zip(pos_host_ids, pos_scam_ids):
+            host_turns, host_type = benign[host_i]
+            scam_turns, scam_type = scam[scam_i]
+            samples.append(
+                create_stitched_scam_dialogue(
+                    benign_turns=host_turns,
+                    scam_turns=scam_turns,
+                    rng=rng,
+                    benign_type=host_type,
+                    scam_type=scam_type,
+                    needle_min_words=needle_min_words,
+                    needle_max_words=needle_max_words,
+                    speaker_mode=speaker_mode,
+                )
             )
-        )
 
-    for _ in range(num_neg):
-        idx_a = rng.randrange(len(benign))
-        host_turns, type_a = benign[idx_a]
-        diff_type_pool = [item for item in benign if item[1] != type_a]
-        donor_turns, type_b = rng.choice(diff_type_pool if diff_type_pool else benign)
-        samples.append(
-            create_stitched_benign_control(
-                benign_a_turns=host_turns,
-                benign_b_turns=donor_turns,
-                rng=rng,
-                type_a=type_a,
-                type_b=type_b,
-                needle_min_words=needle_min_words,
-                needle_max_words=needle_max_words,
-                speaker_mode=speaker_mode,
+        neg_host_ids = _sample_indices(len(benign), num_neg, rng, True)
+        for idx_a in neg_host_ids:
+            host_turns, type_a = benign[idx_a]
+            diff_type_pool = [item for item in benign if item[1] != type_a]
+            donor_turns, type_b = rng.choice(diff_type_pool if diff_type_pool else benign)
+            samples.append(
+                create_stitched_benign_control(
+                    benign_a_turns=host_turns,
+                    benign_b_turns=donor_turns,
+                    rng=rng,
+                    type_a=type_a,
+                    type_b=type_b,
+                    needle_min_words=needle_min_words,
+                    needle_max_words=needle_max_words,
+                    speaker_mode=speaker_mode,
+                )
             )
-        )
+    else:
+        for _ in range(num_pos):
+            host_turns, host_type = rng.choice(benign)
+            scam_turns, scam_type = rng.choice(scam)
+            samples.append(
+                create_stitched_scam_dialogue(
+                    benign_turns=host_turns,
+                    scam_turns=scam_turns,
+                    rng=rng,
+                    benign_type=host_type,
+                    scam_type=scam_type,
+                    needle_min_words=needle_min_words,
+                    needle_max_words=needle_max_words,
+                    speaker_mode=speaker_mode,
+                )
+            )
+
+        for _ in range(num_neg):
+            idx_a = rng.randrange(len(benign))
+            host_turns, type_a = benign[idx_a]
+            diff_type_pool = [item for item in benign if item[1] != type_a]
+            donor_turns, type_b = rng.choice(diff_type_pool if diff_type_pool else benign)
+            samples.append(
+                create_stitched_benign_control(
+                    benign_a_turns=host_turns,
+                    benign_b_turns=donor_turns,
+                    rng=rng,
+                    type_a=type_a,
+                    type_b=type_b,
+                    needle_min_words=needle_min_words,
+                    needle_max_words=needle_max_words,
+                    speaker_mode=speaker_mode,
+                )
+            )
 
     return samples

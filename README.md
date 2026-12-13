@@ -45,9 +45,11 @@ uv run scam-mil sweep --config configs/default.yaml --mode pooling
 uv run scam-mil sweep --config configs/default.yaml --mode loto
 ```
 
-## Documentation, Graphs & Results
+## Documentation, Presentation, Graphs & Results
 
-- **[Results & Analysis Report (`docs/RESULTS_REPORT.md`)](docs/RESULTS_REPORT.md)** — Full explanation and 6 multi-panel graphs (`docs/figures/`): MIL training dynamics, 11-variant window-size comparison, per-scenario breakdown, anti-shortcut separation, deletion faithfulness, live streaming traces, and ONNX latency benchmarks.
+- **[Midterm Presentation (`docs/VoiceGuard_Midterm_Presentation.pptx` / `.html`)](docs/VoiceGuard_Midterm_Presentation.html)** — 16-slide midterm presentation (Scope Refinement, Literature Review, EDA, 3 Baselines, MIL Architecture, Results, Error Analysis, Self-Audit & Completion Plan). Regenerate with `python scripts/generate_midterm_presentation.py`.
+- **[EDA & Baseline Benchmark (`results/eda_and_baselines.json`)](results/eda_and_baselines.json)** — Reproducible EDA + Keyword/TF-IDF/ASR-noise baseline suite (`python scripts/run_eda_and_baselines.py`).
+- **[Results & Analysis Report (`docs/RESULTS_REPORT.md`)](docs/RESULTS_REPORT.md)** — Full explanation and multi-panel graphs (`docs/figures/`): MIL training dynamics, 11-variant window-size comparison, per-scenario breakdown, anti-shortcut separation, score concentration, live streaming traces, and ONNX latency benchmarks.
 - **[Window-Size Comparison Matrix (`results/window_size_comparison.md`)](results/window_size_comparison.md)** — Complete side-by-side comparison across `X = 15..100` (runtime resizing vs. dedicated `X=25` / `X=80` models), also available in CSV and JSON.
 - **[Engineering Process Log (`docs/PROCESS_AND_RESULTS.md`)](docs/PROCESS_AND_RESULTS.md)** — Full sub-task execution log and mid-training epoch tables.
 

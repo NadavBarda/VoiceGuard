@@ -10,3 +10,4 @@ runs/
 *.safetensors
 *.pt
 .DS_Store
+~$*

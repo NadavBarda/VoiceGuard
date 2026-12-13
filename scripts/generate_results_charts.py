@@ -361,28 +361,28 @@ def plot_04_deletion_faithfulness() -> Path:
     ks_r = fr["k_values"]
     topk_r = fr["topk_remaining_max"]
     rand_r = fr["random_remaining_max"]
-    ax.plot(ks_r, topk_r, "o-", lw=2.6, color="#dc2626", label="Remove Top-k Windows (Real Test Calls)")
-    ax.plot(ks_r, rand_r, "s--", lw=2.2, color="#2563eb", label="Remove k Random Windows (Real Test Calls)")
+    ax.plot(ks_r, topk_r, "o-", lw=2.6, color="#dc2626", label="Remove Top-k Windows (Unstitched Synthetic Calls)")
+    ax.plot(ks_r, rand_r, "s--", lw=2.2, color="#2563eb", label="Remove k Random Windows (Unstitched Synthetic Calls)")
     ax.fill_between(ks_r, topk_r, rand_r, color="#fca5a5", alpha=0.25,
                     label=f"Gap = +{fr['deletion_auc_gap']:.4f} (Multi-turn scam density)")
     ax.text(0.4, 0.45,
-            "Why does the real-call curve stay high?\n\n"
+            "Why does the unstitched-call curve stay high?\n\n"
             "Raw BothBosu/scam-dialogue calls average ~250 words\n"
             "where almost every turn after the greeting is part of\n"
             "the scam pitch (~6–8 scam windows per call).\n\n"
-            "Deleting 5 windows still leaves genuine scam turns —\n"
-            "which is exactly why the Stitched Needle benchmark\n"
-            "(Panel A) is essential to prove true localization!",
+            "Removing 5 windows still leaves genuine scam turns —\n"
+            "which is why the Stitched Needle benchmark (Panel A)\n"
+            "is needed to measure localized score concentration.",
             fontsize=9.2, color="#334155",
             bbox={"boxstyle": "round,pad=0.55", "fc": "#f1f5f9", "ec": "#94a3b8"})
-    ax.set_title("B. Raw Short Scam Calls (n=160): Dense Scam Turns")
-    ax.set_xlabel("Number of Deleted Windows (k)")
+    ax.set_title("B. Unstitched Short Synthetic Calls (n=160): Dense Scam Turns")
+    ax.set_xlabel("Number of Removed Windows (k)")
     ax.set_ylabel("Remaining Conversation Max Probability")
     ax.set_xticks(ks_r)
     ax.set_ylim(0.0, 1.05)
     ax.legend(loc="lower left", fontsize=8.8)
 
-    fig.suptitle("Tier-2b Deletion Faithfulness Verification (Do Top Windows Truly Drive the Prediction?)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("Tier-2b Window Score Concentration Analysis (Top-k vs. Random Window Removal)", fontsize=13.5, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = FIG_DIR / "04_deletion_faithfulness.png"
     fig.savefig(out)

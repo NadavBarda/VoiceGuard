@@ -19,6 +19,7 @@ from scam_mil.data.preprocessing import format_turns
 from scam_mil.data.stitching import StitchedSample, build_needle_benchmark
 from scam_mil.data.windowing import slice_windows
 from scam_mil.evaluation.metrics import (
+    calibrate_threshold,
     compute_tier1_bag_metrics,
     compute_tier2_deletion_faithfulness,
     compute_tier2_needle_metrics,
@@ -116,9 +117,15 @@ def run_window_size_comparison(
     output_dir: str | Path,
     backend: Literal["pytorch", "onnx", "onnx-int8"] = "pytorch",
     device: str = "auto",
+    recalibrate_on_val: bool = True,
     console: Console | None = None,
 ) -> list[dict[str, Any]]:
-    """Run standardized held-out evaluation across multiple `(checkpoint, window_size)` targets."""
+    """Run standardized held-out evaluation across multiple `(checkpoint, window_size)` targets.
+
+    When `recalibrate_on_val=True` (default), calibrates each `(checkpoint, eval_x, stride)`
+    decision threshold strictly on `splits.val` so runtime `X` overrides do not suffer
+    threshold shift or test-set operating-point leakage.
+    """
     out_console = console or Console()
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -127,6 +134,7 @@ def run_window_size_comparison(
     first_cfg_path = targets[0].checkpoint_dir / "train_config.yaml"
     base_cfg = load_config(first_cfg_path) if first_cfg_path.exists() else AppConfig()
     splits = load_scam_dialogue_splits(base_cfg)
+    val_records = splits.val
     test_records = splits.test
     stitched_test: list[StitchedSample] = build_needle_benchmark(
         test_records,
@@ -155,7 +163,26 @@ def run_window_size_comparison(
         )
         speaker_mode = meta.get("speaker_mode", base_cfg.data.speaker_mode)
         min_words = min(tgt.eval_window_size, int(meta.get("min_window_words", 10)))
-        threshold = float(meta.get("best_f1_threshold", 0.50))
+        if recalibrate_on_val and val_records:
+            val_preds = _score_dialogues_with_predictor(
+                predictor,
+                val_records,
+                tgt.eval_window_size,
+                tgt.stride,
+                min_words,
+                speaker_mode,
+                drop_tags=False,
+            )
+            cal = calibrate_threshold(
+                [p.label for p in val_preds],
+                [p.max_prob for p in val_preds],
+            )
+            threshold = float(cal["best_f1_threshold"])
+            val_t1 = compute_tier1_bag_metrics(val_preds, threshold=threshold)
+            val_bag_f1 = round(float(val_t1["f1"]), 4)
+        else:
+            threshold = float(meta.get("best_f1_threshold", 0.50))
+            val_bag_f1 = float("nan")
 
         t0 = time.perf_counter()
         real_preds = _score_dialogues_with_predictor(
@@ -205,6 +232,8 @@ def run_window_size_comparison(
             "eval_x": tgt.eval_window_size,
             "stride": tgt.stride,
             "threshold": round(threshold, 4),
+            "threshold_calibrated_on_val": bool(recalibrate_on_val),
+            "val_bag_f1": val_bag_f1,
             "avg_windows_per_call": round(avg_windows_per_call, 2),
             "single_window_ms": single_ms,
             "eval_sec": eval_sec,

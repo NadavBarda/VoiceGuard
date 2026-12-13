@@ -12,6 +12,7 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 
 from scam_mil.config import AppConfig
+from scam_mil.data.asr_noise import apply_asr_noise
 from scam_mil.data.preprocessing import Turn, format_turns, parse_turns
 from scam_mil.data.stitching import create_stitched_benign_control, create_stitched_scam_dialogue
 from scam_mil.data.windowing import Window, slice_windows
@@ -56,6 +57,20 @@ def load_scam_dialogue_splits(cfg: AppConfig) -> DatasetSplits:
         )
         for i, row in enumerate(raw["test"])
     ]
+
+    if cfg.data.deduplicate_train:
+        norm = lambda s: " ".join(s.lower().strip().split())
+        test_norm_set = {norm(r.dialogue) for r in full_test}
+        seen_train: set[str] = set()
+        deduped_train: list[DialogueRecord] = []
+        for r in full_train:
+            key = norm(r.dialogue)
+            # Drop exact train duplicates and any train item that leaks into HF test
+            if key in seen_train or key in test_norm_set:
+                continue
+            seen_train.add(key)
+            deduped_train.append(r)
+        full_train = deduped_train
 
     holdout_type = cfg.data.holdout_scam_type
     if holdout_type is not None:
@@ -165,6 +180,21 @@ class MILBagDataset(Dataset):
             speaker_mode=self.cfg.data.speaker_mode,
             drop_tags=drop_tags,
         )
+        if self.is_train and self.cfg.data.asr_noise_prob > 0.0:
+            if self.rng.random() < self.cfg.data.asr_noise_prob:
+                noisy_text = apply_asr_noise(
+                    formatted.rendered_text,
+                    lowercase=True,
+                    strip_punctuation=True,
+                    wer=self.cfg.data.asr_wer,
+                    preserve_speaker_tags=False,
+                    rng=self.rng,
+                )
+                formatted = format_turns(
+                    parse_turns(noisy_text),
+                    speaker_mode="strip",
+                    drop_tags=True,
+                )
         windows = slice_windows(
             formatted,
             window_size=self.cfg.windowing.window_size,

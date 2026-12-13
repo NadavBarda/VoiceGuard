@@ -277,11 +277,13 @@ def compute_tier2_deletion_faithfulness(
     num_random_trials: int = 20,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Tier-2b deletion faithfulness: compare bag score drop when deleting top-k vs random windows.
+    """Tier-2b window-score concentration analysis (top-k vs. random window removal).
 
-    Operates on positive dialogues (`label == 1`) with >= 2 windows. A larger positive
-    `deletion_auc_gap` confirms that the highest-scoring windows selectively carry the
-    scam signal rather than uniform conversation-wide artifacts.
+    Operates on positive dialogues (`label == 1`) with >= 2 windows. Note: because
+    `WindowScamClassifier` scores windows independently, dropping precomputed window
+    probabilities measures *localized score concentration / sparsity* across the call
+    rather than causal text re-inference. Use `compute_true_text_deletion_faithfulness`
+    to excise top-k word spans from the transcript and re-score with the model.
     """
     rng = random.Random(seed)
     positives = [p for p in predictions if p.label == 1 and len(p.window_probs) >= 2]
@@ -332,4 +334,77 @@ def compute_tier2_deletion_faithfulness(
         "deletion_auc_gap": float(np.mean(gaps)) if gaps else 0.0,
         "top1_drop": float(topk_curve[0] - topk_curve[1]) if len(topk_curve) > 1 else 0.0,
         "top2_drop": float(topk_curve[0] - topk_curve[2]) if len(topk_curve) > 2 else 0.0,
+    }
+
+
+def compute_true_text_deletion_faithfulness(
+    predictions: Sequence[DialoguePrediction],
+    score_text_fn: Any,
+    window_size: int = 50,
+    stride: int = 20,
+    min_window_words: int = 10,
+    max_k: int = 3,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """True causal text-deletion faithfulness: excise top-k window word spans and re-score.
+
+    Unlike `compute_tier2_deletion_faithfulness` (which drops precomputed probabilities),
+    this removes the actual spoken words belonging to the top-k highest-scoring windows
+    from the transcript, re-slices overlapping windows, and calls `score_text_fn(texts)`
+    to verify that removing the flagged text causally collapses model predictions.
+    """
+    from scam_mil.data.preprocessing import format_dialogue
+    from scam_mil.data.windowing import slice_windows
+
+    rng = random.Random(seed)
+    positives = [p for p in predictions if p.label == 1 and len(p.windows) >= 2]
+    if not positives:
+        return {"num_dialogues": 0, "k_values": list(range(max_k + 1)), "topk_rescore_max": [], "random_rescore_max": [], "causal_deletion_gap": 0.0}
+
+    def _rescore_without_spans(pred: DialoguePrediction, drop_indices: set[int]) -> float:
+        drop_word_pos: set[int] = set()
+        for wi in drop_indices:
+            w = pred.windows[wi]
+            drop_word_pos.update(range(w.word_start, w.word_end))
+        kept_words = [
+            sw.word for i, sw in enumerate(pred.formatted.words) if i not in drop_word_pos
+        ]
+        if not kept_words:
+            return 0.0
+        rebuilt = " ".join(kept_words)
+        fmt = format_dialogue(rebuilt, speaker_mode="strip", drop_tags=True)
+        wins = slice_windows(fmt, window_size=window_size, stride=stride, right_align_tail=True, min_window_words=min_window_words)
+        if not wins:
+            return 0.0
+        probs = score_text_fn([w.text for w in wins])
+        return float(max(probs)) if len(probs) else 0.0
+
+    k_values = list(range(max_k + 1))
+    topk_curve: list[float] = []
+    rand_curve: list[float] = []
+
+    for k in k_values:
+        tk_vals: list[float] = []
+        rd_vals: list[float] = []
+        for pred in positives:
+            if k == 0:
+                tk_vals.append(float(pred.max_prob))
+                rd_vals.append(float(pred.max_prob))
+                continue
+            n = len(pred.windows)
+            eff_k = min(k, n - 1)
+            order = sorted(range(n), key=lambda i: pred.window_probs[i], reverse=True)
+            tk_vals.append(_rescore_without_spans(pred, set(order[:eff_k])))
+            rd_idx = set(rng.sample(range(n), eff_k))
+            rd_vals.append(_rescore_without_spans(pred, rd_idx))
+        topk_curve.append(float(np.mean(tk_vals)))
+        rand_curve.append(float(np.mean(rd_vals)))
+
+    gaps = [r - t for r, t in zip(rand_curve[1:], topk_curve[1:])]
+    return {
+        "num_dialogues": len(positives),
+        "k_values": k_values,
+        "topk_rescore_max": topk_curve,
+        "random_rescore_max": rand_curve,
+        "causal_deletion_gap": float(np.mean(gaps)) if gaps else 0.0,
     }

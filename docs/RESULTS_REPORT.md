@@ -91,14 +91,14 @@ We benchmarked **11 configurations** on the exact same held-out test suite (**32
 
 ---
 
-## 4. Causal Faithfulness Verification (Deletion Analysis)
+## 4. Window Score Concentration Analysis (Top-k vs. Random Removal)
 
-![Tier-2b Deletion Faithfulness Curves](./figures/04_deletion_faithfulness.png)
+![Tier-2b Window Score Concentration Curves](./figures/04_deletion_faithfulness.png)
 
 ### Explanation
 
-- **Panel A (Stitched Realistic Calls, `n = 150`)**: Removing the top-$k$ highest-scoring windows collapses remaining conversation probability from **`0.943 → 0.090`** at $k=5$, compared to **`0.943 → 0.829`** for random deletion (**`+0.3881` Faithfulness Gap**), confirming that peak windows causally drive the conversation verdict.
-- **Panel B (Raw Short Synthetic Calls, `n = 160`)**: Because short ~250-word scam calls contain 6–8 overlapping scam windows after the opening greeting, deleting 5 windows still leaves genuine scam turns (`0.964`), highlighting why stitched needle evaluation is essential to measure MIL localization honestly.
+- **Panel A (Stitched Multi-Topic Calls, `n = 150`)**: Dropping the top-$k$ highest-scoring windows lowers the remaining max probability from **`0.943 → 0.090`** at $k=5$, compared to **`0.943 → 0.829`** for random removal (**`+0.3881` Concentration Gap**), confirming that high probabilities are sharply localized to the scam needle rather than spread across the call. *(Note: because `WindowScamClassifier` scores windows independently, dropping precomputed window scores measures score concentration; `compute_true_text_deletion_faithfulness` in `metrics.py` is available for causal text-span excision + re-inference.)*
+- **Panel B (Unstitched Short Synthetic Calls, `n = 160`)**: Because short ~250-word synthetic scam calls contain 6–8 overlapping scam windows after the opening greeting, removing 5 windows still leaves genuine scam turns (`0.964`), highlighting why stitched needle evaluation is essential to evaluate MIL localization.
 
 ---
 
@@ -123,7 +123,11 @@ Running `StreamingScamDetector` on **`onnx-int8` CPU** (`9.24 ms/window`, hyster
 | PyTorch GPU (`bf16`, RTX 3070) | `278 MB` | `11.24 ms` / `11.33 ms` | **`1.75 ms`** | Test ROC-AUC `1.0000`, F1 `0.9907`, WinAUC `0.9830` |
 | PyTorch CPU (`fp32`) | `278 MB` | `40.64 ms` / `40.83 ms` | `13.75 ms` | Exact FP32 baseline |
 | ONNX CPU (`fp32`) | `539.5 MB` | `13.48 ms` / `13.83 ms` | `10.21 ms` | `max logit diff = 4.77e-6`, `prob diff = 8.20e-8` |
-| **ONNX CPU (`int8`)** | **`163.7 MB`** | **`9.24 ms` / `9.55 ms`** | `8.57 ms` | **`4.4×` faster than PyTorch CPU**; Bag ROC-AUC `1.0000`, F1 `1.0000`, Needle WinAUC `0.9936`, Top-1 `100%` |
+| **ONNX CPU (`int8`)** | **`163.7 MB`** | **`9.24 ms` / `9.55 ms`*** | `8.57 ms` | **`4.4×` faster than PyTorch CPU**; Bag ROC-AUC `1.0000`, F1 `1.0000`, Needle WinAUC `0.9936`, Top-1 `100%` *(audit note below)* |
+
+> **Midterm Audit Note on Latency & Parity**:
+> 1. *Single-window CPU latency (`9.24 ms`)* in the initial export run measured `DEFAULT_PARITY_WINDOWS[0]` (11 spoken words, excluding Whisper STT). `export_onnx.py` has now been fixed (`build_length_matched_benchmark_windows`) to benchmark full `X`-word windows and log CPU specs on the next export run.
+> 2. *ONNX INT8 vs. PyTorch BF16*: Re-verifying full-test logit parity between INT8 (`0.9936` WinAUC) and BF16 (`0.9830` WinAUC) is scheduled in Week 8.
 
 ### Saved Standalone Weight Files (`models/`)
 - `models/scam_window_deberta_v3_small_x50.safetensors` (`269.53 MB`, `0.00e+00` reload parity)

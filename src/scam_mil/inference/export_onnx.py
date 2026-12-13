@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import platform
 import tempfile
 import time
 from pathlib import Path
@@ -28,14 +30,38 @@ DEFAULT_PARITY_WINDOWS: tuple[str, ...] = (
 )
 
 
+def build_length_matched_benchmark_windows(window_size: int = 50, n_windows: int = 8) -> list[str]:
+    """Construct realistic `window_size`-word dialogue windows for accurate latency benchmarking.
+
+    Avoids underestimating Transformer CPU latency by measuring on short 11-word greetings
+    instead of full `X`-word streaming chunks.
+    """
+    base_utterances = list(DEFAULT_PARITY_WINDOWS)
+    matched: list[str] = []
+    for i in range(n_windows):
+        words: list[str] = []
+        cursor = i
+        while len(words) < window_size:
+            words.extend(base_utterances[cursor % len(base_utterances)].split())
+            cursor += 1
+        matched.append(" ".join(words[:window_size]))
+    return matched
+
+
 def _benchmark_predictor(
     predictor: Any,
     sample_windows: Sequence[str],
     warmup: int = 3,
     iters: int = 20,
-) -> dict[str, float]:
+) -> dict[str, Any]:
     single = [sample_windows[0]]
     batch8 = list(sample_windows[:8])
+    tok = getattr(predictor, "tokenizer", None)
+    single_tokens = (
+        int(len(tok(single[0], truncation=True, max_length=getattr(predictor, "max_token_length", 156))["input_ids"]))
+        if tok is not None
+        else len(single[0].split())
+    )
 
     for _ in range(warmup):
         predictor.predict_proba(single)
@@ -54,6 +80,8 @@ def _benchmark_predictor(
         batch_times.append((time.perf_counter() - t0) * 1000.0)
 
     return {
+        "benchmark_window_words": len(single[0].split()),
+        "benchmark_single_tokens": single_tokens,
         "single_window_mean_ms": round(float(np.mean(single_times)), 2),
         "single_window_p95_ms": round(float(np.percentile(single_times, 95)), 2),
         "batch8_mean_ms_per_window": round(float(np.mean(batch_times)) / max(1, len(batch8)), 2),
@@ -80,7 +108,13 @@ def export_window_classifier_to_onnx(
     model.eval()
 
     max_len = int(metadata.get("max_token_length", 128))
+    win_size = int(metadata.get("window_size", 50))
     windows = list(sample_windows) if sample_windows else list(DEFAULT_PARITY_WINDOWS)
+    bench_windows = (
+        list(sample_windows)
+        if sample_windows
+        else build_length_matched_benchmark_windows(window_size=win_size, n_windows=8)
+    )
     dummy = tokenizer(
         windows[:2],
         padding=True,
@@ -168,17 +202,22 @@ def export_window_classifier_to_onnx(
 
         if run_benchmark:
             bench: dict[str, Any] = {
-                "pytorch_cpu": _benchmark_predictor(pt_cpu, windows, warmup=2, iters=12),
-                "onnx_cpu_fp32": _benchmark_predictor(onnx_fp32, windows, warmup=2, iters=12),
+                "hardware": {
+                    "cpu": platform.processor() or platform.machine(),
+                    "cpu_count": os.cpu_count(),
+                    "target_window_words": win_size,
+                },
+                "pytorch_cpu": _benchmark_predictor(pt_cpu, bench_windows, warmup=2, iters=12),
+                "onnx_cpu_fp32": _benchmark_predictor(onnx_fp32, bench_windows, warmup=2, iters=12),
             }
             if int8_pred is not None:
                 bench["onnx_cpu_int8"] = _benchmark_predictor(
-                    int8_pred, windows, warmup=2, iters=12
+                    int8_pred, bench_windows, warmup=2, iters=12
                 )
             if torch.cuda.is_available():
                 pt_gpu = PyTorchWindowPredictor.from_checkpoint(ckpt, device="cuda", use_bf16=True)
                 bench["pytorch_cuda_bf16"] = _benchmark_predictor(
-                    pt_gpu, windows, warmup=4, iters=25
+                    pt_gpu, bench_windows, warmup=4, iters=25
                 )
             report["latency_benchmark"] = bench
 

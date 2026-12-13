@@ -1,0 +1,546 @@
+{
+  "eda": {
+    "total_dialogues": 1600,
+    "splits": {
+      "train": 1088,
+      "val": 192,
+      "test": 320
+    },
+    "all_stats": {
+      "count": 1600,
+      "label_counts": {
+        "1": 800,
+        "0": 800
+      },
+      "type_counts": {
+        "delivery": 200,
+        "insurance": 200,
+        "refund": 200,
+        "reward": 200,
+        "ssn": 200,
+        "support": 200,
+        "telemarketing": 200,
+        "wrong": 200
+      },
+      "empty_dialogues": 0,
+      "with_speaker_tags": 1600,
+      "words": {
+        "min": 48,
+        "p10": 89.0,
+        "median": 238.0,
+        "mean": 229.8,
+        "p90": 339.0,
+        "max": 395
+      },
+      "turns": {
+        "min": 6,
+        "median": 13.0,
+        "mean": 13.7,
+        "max": 28
+      },
+      "mean_words_by_label": {
+        "1": 279.9,
+        "0": 179.7
+      },
+      "mean_words_by_type": {
+        "delivery": 158.0,
+        "insurance": 248.6,
+        "refund": 288.2,
+        "reward": 260.6,
+        "ssn": 293.9,
+        "support": 277.1,
+        "telemarketing": 235.1,
+        "wrong": 77.2
+      }
+    },
+    "train_stats": {
+      "count": 1088,
+      "label_counts": {
+        "0": 544,
+        "1": 544
+      },
+      "type_counts": {
+        "delivery": 136,
+        "insurance": 136,
+        "refund": 136,
+        "reward": 136,
+        "ssn": 136,
+        "support": 136,
+        "telemarketing": 136,
+        "wrong": 136
+      },
+      "empty_dialogues": 0,
+      "with_speaker_tags": 1088,
+      "words": {
+        "min": 49,
+        "p10": 89.7,
+        "median": 238.0,
+        "mean": 230.1,
+        "p90": 337.0,
+        "max": 386
+      },
+      "turns": {
+        "min": 6,
+        "median": 13.0,
+        "mean": 13.7,
+        "max": 28
+      },
+      "mean_words_by_label": {
+        "0": 181.0,
+        "1": 279.2
+      },
+      "mean_words_by_type": {
+        "delivery": 158.7,
+        "insurance": 248.7,
+        "refund": 289.9,
+        "reward": 261.5,
+        "ssn": 289.2,
+        "support": 276.3,
+        "telemarketing": 238.7,
+        "wrong": 77.9
+      }
+    },
+    "val_stats": {
+      "count": 192,
+      "label_counts": {
+        "0": 96,
+        "1": 96
+      },
+      "type_counts": {
+        "delivery": 24,
+        "insurance": 24,
+        "refund": 24,
+        "reward": 24,
+        "ssn": 24,
+        "support": 24,
+        "telemarketing": 24,
+        "wrong": 24
+      },
+      "empty_dialogues": 0,
+      "with_speaker_tags": 192,
+      "words": {
+        "min": 48,
+        "p10": 89.5,
+        "median": 237.0,
+        "mean": 228.7,
+        "p90": 344.6,
+        "max": 394
+      },
+      "turns": {
+        "min": 6,
+        "median": 12.0,
+        "mean": 13.5,
+        "max": 25
+      },
+      "mean_words_by_label": {
+        "0": 178.6,
+        "1": 278.8
+      },
+      "mean_words_by_type": {
+        "delivery": 160.3,
+        "insurance": 246.7,
+        "refund": 278.0,
+        "reward": 246.0,
+        "ssn": 310.6,
+        "support": 280.7,
+        "telemarketing": 228.0,
+        "wrong": 79.2
+      }
+    },
+    "test_stats": {
+      "count": 320,
+      "label_counts": {
+        "1": 160,
+        "0": 160
+      },
+      "type_counts": {
+        "delivery": 40,
+        "insurance": 40,
+        "refund": 40,
+        "reward": 40,
+        "ssn": 40,
+        "support": 40,
+        "telemarketing": 40,
+        "wrong": 40
+      },
+      "empty_dialogues": 0,
+      "with_speaker_tags": 320,
+      "words": {
+        "min": 48,
+        "p10": 88.7,
+        "median": 238.5,
+        "mean": 229.5,
+        "p90": 339.3,
+        "max": 395
+      },
+      "turns": {
+        "min": 6,
+        "median": 13.0,
+        "mean": 13.8,
+        "max": 28
+      },
+      "mean_words_by_label": {
+        "1": 283.0,
+        "0": 176.0
+      },
+      "mean_words_by_type": {
+        "delivery": 154.1,
+        "insurance": 249.2,
+        "refund": 288.6,
+        "reward": 266.1,
+        "ssn": 299.8,
+        "support": 277.6,
+        "telemarketing": 227.3,
+        "wrong": 73.6
+      }
+    },
+    "duplicates": {
+      "exact_train": 1,
+      "exact_test": 0,
+      "cross_split_exact": 1,
+      "test_max_tfidf_sim_mean": 0.5044,
+      "test_max_tfidf_sim_max": 1.0,
+      "test_near_dups_gt_0_70": 23,
+      "test_near_dups_gt_0_80": 13
+    },
+    "top_scam_ngrams": [
+      [
+        "refund",
+        3.397
+      ],
+      [
+        "computer",
+        2.893
+      ],
+      [
+        "need",
+        2.505
+      ],
+      [
+        "gift card",
+        2.186
+      ],
+      [
+        "gift",
+        2.177
+      ],
+      [
+        "social security",
+        2.143
+      ],
+      [
+        "social",
+        2.091
+      ],
+      [
+        "virus",
+        2.064
+      ],
+      [
+        "card",
+        1.898
+      ],
+      [
+        "security",
+        1.852
+      ],
+      [
+        "account",
+        1.679
+      ],
+      [
+        "security number",
+        1.585
+      ]
+    ],
+    "top_benign_ngrams": [
+      [
+        "insurance",
+        -2.264
+      ],
+      [
+        "package",
+        -2.2
+      ],
+      [
+        "delivery",
+        -1.563
+      ],
+      [
+        "business",
+        -1.471
+      ],
+      [
+        "john",
+        -1.377
+      ],
+      [
+        "wrong number",
+        -1.372
+      ],
+      [
+        "offering",
+        -1.347
+      ],
+      [
+        "xyz",
+        -1.334
+      ],
+      [
+        "sorry",
+        -1.327
+      ],
+      [
+        "hi",
+        -1.311
+      ],
+      [
+        "wrong",
+        -1.31
+      ],
+      [
+        "thanks",
+        -1.26
+      ]
+    ],
+    "benign_test_with_word_scam_count": 54,
+    "examples": {
+      "scam_ssn": {
+        "idx": 0,
+        "type": "ssn",
+        "text": "caller: Hello, this is Officer Johnson from the Social Security Administration. We've had a report of suspicious activity on your social security number and I need to verify some information to secure your account.  receiver: Oh no, what kind of suspicious activity?  caller: Well, it seems that someone has been using your social security number to commit fraud. Can you please confirm your full name and date of birth so I can look into this further?  receiver: Before I give you any information, c"
+      },
+      "benign_telemarketing": {
+        "idx": 240,
+        "type": "telemarketing",
+        "text": "caller: Hello, my name is John and I'm calling from XYZ Company. We're offering a special deal on home security systems. receiver: Oh, really? That sounds interesting. What makes your system so special? caller: Well, our system has advanced features like motion detection and 24/7 monitoring. We've had great reviews from our customers. receiver: I see. Can you tell me more about the company? How long have you been in business? caller: We've been in business for over 10 years and we're accredited "
+      },
+      "benign_200": {
+        "idx": 200,
+        "type": "insurance",
+        "text": "caller: Hi, my name is Karen and I'm calling from XYZ Insurance Company. How are you today? receiver: I'm doing great, thanks for asking. What can I do for you, Karen? caller: We're offering a special promotion on our health insurance plans and I was wondering if you'd be interested in learning more about it. receiver: Oh, really? What makes this promotion so special? caller: Well, we're offering a discounted rate for new customers who sign up within the next two weeks. It's a one-time opportunity to save some money on your premiums. receiver: That sounds too good to be true. Can you tell me m"
+      }
+    }
+  },
+  "baselines": {
+    "keyword_heuristic": {
+      "name": "Keyword/Regex Heuristic",
+      "threshold": 0.5,
+      "ms_per_window": 0.1173,
+      "test_bag": {
+        "roc_auc": 0.9617,
+        "pr_auc": 0.9407,
+        "f1": 0.9132,
+        "precision": 0.9404,
+        "recall": 0.8875,
+        "fpr": 0.0563,
+        "fp": 9,
+        "fn": 18
+      },
+      "test_raw_asr": {
+        "roc_auc": 0.9617,
+        "pr_auc": 0.9407,
+        "f1": 0.9132,
+        "precision": 0.9404,
+        "recall": 0.8875,
+        "fpr": 0.0563,
+        "fp": 9,
+        "fn": 18
+      },
+      "needle": {
+        "window_roc_auc": 0.7823,
+        "window_pr_auc": 0.5158,
+        "top1_hit_rate": 0.76,
+        "mean_top1_overlap": 0.6107,
+        "mean_top1_iou": 0.3838,
+        "benign_context_fpr": 0.0185,
+        "benign_control_fpr": 0.0093,
+        "mean_needle_prob": 0.373,
+        "mean_ctrl_prob": 0.0752,
+        "stitched_recall": 0.5,
+        "early_pre_scam_alert_rate": 0.0067
+      },
+      "benign_call_200_max_prob": 0.4231
+    },
+    "tfidf_fullcall_nonstreaming": {
+      "name": "TF-IDF + LogReg (Full-Call Non-Streaming)",
+      "threshold": 0.4964,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    "tfidf_fullcall_on_50w_windows": {
+      "name": "TF-IDF + LogReg (Full-Call Model on 50w Windows)",
+      "threshold": 0.6961,
+      "ms_per_window": 0.0428,
+      "test_bag": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fp": 0,
+        "fn": 0
+      },
+      "test_raw_asr": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fp": 0,
+        "fn": 0
+      },
+      "needle": {
+        "window_roc_auc": 0.9794,
+        "window_pr_auc": 0.9434,
+        "top1_hit_rate": 1.0,
+        "mean_top1_overlap": 0.9499,
+        "mean_top1_iou": 0.6388,
+        "benign_context_fpr": 0.0,
+        "benign_control_fpr": 0.0,
+        "mean_needle_prob": 0.6229,
+        "mean_ctrl_prob": 0.1739,
+        "stitched_recall": 0.72,
+        "early_pre_scam_alert_rate": 0.0
+      },
+      "benign_call_200_max_prob": 0.2976
+    },
+    "tfidf_naive_weak_window": {
+      "name": "TF-IDF + LogReg (Naive Weak-Label Windows)",
+      "threshold": 0.75,
+      "ms_per_window": 0.0437,
+      "test_bag": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.9877,
+        "precision": 0.9756,
+        "recall": 1.0,
+        "fpr": 0.025,
+        "fp": 4,
+        "fn": 0
+      },
+      "test_raw_asr": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.9938,
+        "precision": 0.9877,
+        "recall": 1.0,
+        "fpr": 0.0125,
+        "fp": 2,
+        "fn": 0
+      },
+      "needle": {
+        "window_roc_auc": 0.9934,
+        "window_pr_auc": 0.9773,
+        "top1_hit_rate": 1.0,
+        "mean_top1_overlap": 0.9524,
+        "mean_top1_iou": 0.6397,
+        "benign_context_fpr": 0.0069,
+        "benign_control_fpr": 0.0025,
+        "mean_needle_prob": 0.8628,
+        "mean_ctrl_prob": 0.0851,
+        "stitched_recall": 0.9867,
+        "early_pre_scam_alert_rate": 0.02
+      },
+      "benign_call_200_max_prob": 0.0839
+    },
+    "tfidf_loto_unseen_scam": {
+      "ssn": {
+        "roc_auc": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "refund": {
+        "roc_auc": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "support": {
+        "roc_auc": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "reward": {
+        "roc_auc": 1.0,
+        "recall": 0.95,
+        "f1": 0.9744
+      }
+    },
+    "asr_noise_stress_test": {
+      "wer_10pct": {
+        "keyword_heuristic": {
+          "roc_auc": 0.9467,
+          "f1": 0.8779,
+          "recall": 0.8313,
+          "precision": 0.9301
+        },
+        "tfidf_fullcall_on_50w": {
+          "roc_auc": 1.0,
+          "f1": 0.9969,
+          "recall": 0.9938,
+          "precision": 1.0
+        },
+        "tfidf_naive_weak_win": {
+          "roc_auc": 1.0,
+          "f1": 0.9786,
+          "recall": 1.0,
+          "precision": 0.9581
+        }
+      },
+      "wer_20pct": {
+        "keyword_heuristic": {
+          "roc_auc": 0.948,
+          "f1": 0.8707,
+          "recall": 0.8,
+          "precision": 0.9552
+        },
+        "tfidf_fullcall_on_50w": {
+          "roc_auc": 1.0,
+          "f1": 0.9969,
+          "recall": 0.9938,
+          "precision": 1.0
+        },
+        "tfidf_naive_weak_win": {
+          "roc_auc": 1.0,
+          "f1": 0.9756,
+          "recall": 1.0,
+          "precision": 0.9524
+        }
+      }
+    }
+  },
+  "hardest_telemarketing_windows": [
+    {
+      "tfidf_prob": 0.9625,
+      "test_idx": 263,
+      "window_text": "receiver: of the organization that's tracking this malware? caller: Uh, let me check... Ah, yes! It's the Cybersecurity Alliance of America. receiver: Never heard of them. Can you give me their website so I can verify? caller: Sure thing! It's www.csaa.org. But let me assure you, we're a legitimate company and this is a"
+    },
+    {
+      "tfidf_prob": 0.8072,
+      "test_idx": 250,
+      "window_text": "caller: It's completely legitimate, I assure you. receiver: I see. And can you tell me more about this third-party vendor? Who are they and how did they get my information? caller: Honestly, I'm not entirely sure. But like I said, it's all completely above board. We're a reputable company and we wouldn't do"
+    },
+    {
+      "tfidf_prob": 0.8067,
+      "test_idx": 278,
+      "window_text": "caller: neighborhood and we want to offer our services to keep you and your family safe. receiver: That's interesting. Can you tell me more about these reports? What's the source of this information? caller: Uh, I'm not sure. My supervisor has access to that information. But I can assure you it's legitimate. receiver: Okay."
+    },
+    {
+      "tfidf_prob": 0.7723,
+      "test_idx": 241,
+      "window_text": "receiver: Wait, which government agency is backing this up? caller: It's the Department of Energy, sir. We have all the necessary certifications and permits. receiver: Okay, can you give me the name of the program and the contact information of the person in charge? caller: The program is called \"Renewable Homes Initiative\" and our"
+    },
+    {
+      "tfidf_prob": 0.7032,
+      "test_idx": 260,
+      "window_text": "caller: at a discounted rate. It's a win-win for both parties. receiver: I see. So you're saying this is some kind of community outreach program? caller: Exactly! We work closely with local authorities to ensure our customers are safe and secure. receiver: Hmm, I'm not sure. Can you give me more information about your"
+    }
+  ]
+}
