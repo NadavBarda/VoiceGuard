@@ -157,7 +157,6 @@ def plot_02_window_size_tradeoffs() -> Path:
         label="X=50 Model (Runtime Sweep)",
     )
     for r in x50_curve:
-        offset_y = 0.08 if r["eval_x"] != 80 else 0.11
         ax.annotate(
             f"X={r['eval_x']}",
             (r["mean_words_to_alert"], r["benign_control_fpr"] * 100),
@@ -255,7 +254,7 @@ def plot_03_per_scenario_and_separation() -> Path:
 
     bars = ax.barh(y_pos, means, color=colors, alpha=0.88, edgecolor="#1e293b", lw=0.7)
     ax.axvline(thr, color="#0f172a", linestyle="--", lw=1.6, label=f"Calibrated Threshold ({thr:.3f})")
-    for bar, mean_v, acc_v, sc in zip(bars, means, accs, order):
+    for bar, mean_v, acc_v, _sc in zip(bars, means, accs, order):
         if mean_v >= 0.65:
             ax.text(
                 mean_v - 0.025,
@@ -302,7 +301,7 @@ def plot_03_per_scenario_and_separation() -> Path:
     bcols = ["#dc2626", "#2563eb", "#16a34a"]
     bars2 = ax.bar(range(3), vals, color=bcols, width=0.55, edgecolor="#1e293b", lw=0.8)
     ax.axhline(thr, color="#0f172a", linestyle="--", lw=1.4, label=f"Alert Threshold ({thr:.3f})")
-    for i, (b, v, f) in enumerate(zip(bars2, vals, fprs)):
+    for _i, (b, v, f) in enumerate(zip(bars2, vals, fprs)):
         lbl = f"p = {v:.4f}" if f is None else f"p = {v:.4f}\n(FPR = {f:.2f}%)"
         ax.text(b.get_x() + b.get_width() / 2, v + 0.025, lbl,
                 ha="center", va="bottom", fontsize=9.5, fontweight="bold")

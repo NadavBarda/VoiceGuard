@@ -7,8 +7,8 @@ paired with matched benign-in-benign spliced negative controls (`label=0`).
 from __future__ import annotations
 
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 from scam_mil.data.preprocessing import SpeakerMode, Turn, format_turns, parse_turns
 

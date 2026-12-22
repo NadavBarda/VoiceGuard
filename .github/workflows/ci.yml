@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Lint, Config Check & Offline Unit Tests (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies (frozen lockfile + Phase-2 extras)
+        run: uv sync --all-extras --all-groups --frozen
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests scripts
+
+      - name: Validate YAML configs & CLI entrypoint
+        run: |
+          uv run scam-mil --help
+          uv run python -c "from scam_mil.config import load_config; [load_config(p) for p in ('configs/default.yaml','configs/baseline_x50_dedup.yaml','configs/multi_corpus_x50.yaml','configs/multi_corpus_asr_x50.yaml','configs/stage2_cascade.yaml')]; print('All 5 YAML configs validated.')"
+
+      - name: Run offline unit & integration test suite (109 tests)
+        run: uv run pytest -v

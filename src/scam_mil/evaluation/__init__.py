@@ -1,6 +1,10 @@
 """3-tier evaluation suite: conversation metrics, needle localization, faithfulness, and heatmaps."""
 
-from scam_mil.evaluation.heatmap import generate_html_report, project_window_scores_to_words, render_cli_heatmap
+from scam_mil.evaluation.heatmap import (
+    generate_html_report,
+    project_window_scores_to_words,
+    render_cli_heatmap,
+)
 from scam_mil.evaluation.metrics import (
     DialoguePrediction,
     calibrate_threshold,

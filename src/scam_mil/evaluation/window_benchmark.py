@@ -5,9 +5,10 @@ from __future__ import annotations
 import csv
 import json
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, Sequence
+from typing import Any, Literal
 
 import numpy as np
 from rich.console import Console
@@ -15,9 +16,7 @@ from rich.table import Table
 
 from scam_mil.config import AppConfig, load_config
 from scam_mil.data.dataset import load_scam_dialogue_splits
-from scam_mil.data.preprocessing import format_turns
 from scam_mil.data.stitching import StitchedSample, build_needle_benchmark
-from scam_mil.data.windowing import slice_windows
 from scam_mil.evaluation.metrics import (
     calibrate_threshold,
     compute_tier1_bag_metrics,

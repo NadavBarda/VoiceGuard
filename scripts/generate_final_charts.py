@@ -315,7 +315,7 @@ def plot_12_asr_wer_and_whisper_budget() -> Path:
     rows = [("Mean 3 s chunk", lb["whisper_chunk_mean_ms"]), ("p95 3 s chunk (budgeted)", lb["whisper_chunk_p95_ms"])]
     budget_ms = lb["chunk_sec"] * 1000.0
     y = np.array([1.0, 0.0])
-    for yi, (lbl, wms) in zip(y, rows):
+    for yi, (_lbl, wms) in zip(y, rows):
         ax.barh(yi, wms, 0.5, color=C1, edgecolor="white", label="faster-whisper base.en (CPU INT8)" if yi == 1 else None)
         ax.barh(yi, det, 0.5, left=wms, color=C2, edgecolor="white", label="ONNX INT8 Stage 1 (X=50)" if yi == 1 else None)
         ax.text(wms + det + 40, yi, f"{wms:.1f} + {det:.1f} = {wms + det:.1f} ms", va="center", fontsize=9.2,
