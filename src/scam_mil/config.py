@@ -8,6 +8,10 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, Field, model_validator
 
+from scam_mil.data.multi_corpus import MultiCorpusConfig
+from scam_mil.evaluation.asr_eval import ASRBenchConfig
+from scam_mil.verifier.cascade import Stage2Config
+
 
 class DataConfig(BaseModel):
     dataset_name: str = "BothBosu/scam-dialogue"
@@ -112,6 +116,9 @@ class AppConfig(BaseModel):
     loss: LossConfig = Field(default_factory=LossConfig)
     training: TrainingConfig = Field(default_factory=TrainingConfig)
     inference: InferenceConfig = Field(default_factory=InferenceConfig)
+    multi_corpus: MultiCorpusConfig = Field(default_factory=MultiCorpusConfig)
+    asr_bench: ASRBenchConfig = Field(default_factory=ASRBenchConfig)
+    stage2: Stage2Config = Field(default_factory=Stage2Config)
 
 
 def _set_nested(mapping: dict[str, Any], dotted_key: str, raw_value: str) -> None:

@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from typing import Any, Sequence
+from typing import TYPE_CHECKING, Any, Sequence
 
 import torch
 from datasets import load_dataset
 from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 
-from scam_mil.config import AppConfig
+if TYPE_CHECKING:
+    from scam_mil.config import AppConfig
 from scam_mil.data.asr_noise import apply_asr_noise
 from scam_mil.data.preprocessing import Turn, format_turns, parse_turns
 from scam_mil.data.stitching import create_stitched_benign_control, create_stitched_scam_dialogue

@@ -1,0 +1,693 @@
+{
+  "config": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\configs\\baseline_x50_dedup.yaml",
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "deduplicate_train": true,
+  "baseline_train": {
+    "best_epoch": 7,
+    "best_metrics": {
+      "epoch": 7,
+      "epoch_sec": 80.56,
+      "peak_vram_mb": 5172.2,
+      "train_loss": 0.10444,
+      "train_bag_bce": 0.07474,
+      "train_neg_inst_bce": 0.00275,
+      "train_pos_sparsity": 0.57762,
+      "val_bag_roc_auc": 1.0,
+      "val_bag_pr_auc": 1.0,
+      "val_bag_f1": 1.0,
+      "val_raw_asr_pr_auc": 1.0,
+      "val_needle_window_roc_auc": 0.97771,
+      "val_needle_top1_hit": 0.99,
+      "val_benign_control_fpr": 0.0,
+      "composite_score": 0.98886,
+      "calibrated_thresholds": {
+        "best_f1_threshold": 0.5215,
+        "youden_threshold": 0.5215,
+        "high_threshold": 0.6,
+        "low_threshold": 0.3912
+      }
+    }
+  },
+  "eval_pytorch": {
+    "checkpoint": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\baseline_x50_dedup\\best_window_model",
+    "backend": "pytorch",
+    "window_size": 50,
+    "stride": 20,
+    "speaker_mode": "keep",
+    "threshold": 0.5215,
+    "holdout_scam_type": null,
+    "tier1_bag": {
+      "num_dialogues": 320,
+      "threshold": 0.5215,
+      "roc_auc": 1.0,
+      "pr_auc": 0.9999999999999999,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tn": 160,
+        "fp": 0,
+        "fn": 0,
+        "tp": 160
+      },
+      "per_type": {
+        "delivery": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.008698344812728465,
+          "median_max_prob": 0.0024346770951524377
+        },
+        "insurance": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.016404190077446403,
+          "median_max_prob": 0.0028009270317852497
+        },
+        "refund": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999262019991875,
+          "median_max_prob": 0.999929666519165
+        },
+        "reward": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999250143766403,
+          "median_max_prob": 0.9999251365661621
+        },
+        "ssn": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999320656061172,
+          "median_max_prob": 0.999929666519165
+        },
+        "support": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9998114883899689,
+          "median_max_prob": 0.9999203085899353
+        },
+        "telemarketing": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.009950969624333084,
+          "median_max_prob": 0.0031726828310638666
+        },
+        "wrong": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.0016844966856297105,
+          "median_max_prob": 0.0016484829830005765
+        }
+      }
+    },
+    "tier1_bag_raw_asr_no_tags": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "tier2_needle": {
+      "num_stitched_pos": 150,
+      "num_stitched_neg": 150,
+      "num_eval_windows": 3083,
+      "window_roc_auc": 0.9740977838865672,
+      "window_pr_auc": 0.9462899896592171,
+      "window_f1": 0.8078048780487805,
+      "top1_hit_rate": 0.9933333333333333,
+      "top1_strong_hit_rate": 0.9933333333333333,
+      "mean_top1_overlap": 0.8993333333333332,
+      "mean_top1_iou": 0.5985005475986845,
+      "mean_needle_window_prob": 0.6736263556570903,
+      "mean_benign_context_prob": 0.003049786002959389,
+      "mean_benign_control_prob": 0.003731105260357491,
+      "benign_context_fpr": 0.0,
+      "benign_control_fpr": 0.0,
+      "stitched_bag_roc_auc": 0.9835555555555555,
+      "stitched_bag_pr_auc": 0.9888129263405155
+    },
+    "tier2_faithfulness_real": {
+      "num_dialogues": 160,
+      "k_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "topk_remaining_max": [
+        0.9998986925929785,
+        0.9995094399899245,
+        0.9922124495729804,
+        0.9874189211172052,
+        0.9697982677142136,
+        0.9453930712450529
+      ],
+      "random_remaining_max": [
+        0.9998986925929785,
+        0.9998846367746591,
+        0.9992461145482956,
+        0.998533734670491,
+        0.9961672971170629,
+        0.9929099140086327
+      ],
+      "deletion_auc_gap": 0.018481909495952943,
+      "top1_drop": 0.0003892526030540022,
+      "top2_drop": 0.007686243019998096
+    },
+    "tier2_faithfulness_stitched": {
+      "num_dialogues": 150,
+      "k_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "topk_remaining_max": [
+        0.8954152587428689,
+        0.8197447149339132,
+        0.6221543448449423,
+        0.374441853769434,
+        0.1783554818147483,
+        0.06528856054724505
+      ],
+      "random_remaining_max": [
+        0.8954152587428689,
+        0.8891121171339182,
+        0.8716583523592369,
+        0.845314630765274,
+        0.799307712507861,
+        0.7523688814530226
+      ],
+      "deletion_auc_gap": 0.419555347661806,
+      "top1_drop": 0.07567054380895566,
+      "top2_drop": 0.2732609138979266
+    },
+    "report_html": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\baseline_x50_dedup\\eval_pytorch\\report.html"
+  },
+  "onnx_export_50w": {
+    "fp32_path": null,
+    "fp32_kept": false,
+    "fp32_size_mb": 539.47,
+    "parity_fp32": {
+      "max_abs_logit_diff": 1.9073486328125e-06,
+      "max_abs_prob_diff": 1.7881393432617188e-07
+    },
+    "int8_path": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\baseline_x50_dedup\\best_window_model\\model_int8.onnx",
+    "int8_size_mb": 163.71,
+    "parity_int8": {
+      "max_abs_logit_diff": 0.6901254653930664,
+      "max_abs_prob_diff": 0.055083394050598145
+    },
+    "latency_benchmark": {
+      "hardware": {
+        "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "cpu_count": 16,
+        "target_window_words": 50
+      },
+      "pytorch_cpu": {
+        "benchmark_window_words": 50,
+        "benchmark_single_tokens": 63,
+        "single_window_mean_ms": 80.44,
+        "single_window_p95_ms": 101.75,
+        "batch8_mean_ms_per_window": 35.67
+      },
+      "onnx_cpu_fp32": {
+        "benchmark_window_words": 50,
+        "benchmark_single_tokens": 63,
+        "single_window_mean_ms": 28.69,
+        "single_window_p95_ms": 30.67,
+        "batch8_mean_ms_per_window": 26.57
+      },
+      "onnx_cpu_int8": {
+        "benchmark_window_words": 50,
+        "benchmark_single_tokens": 63,
+        "single_window_mean_ms": 19.26,
+        "single_window_p95_ms": 21.07,
+        "batch8_mean_ms_per_window": 18.07
+      },
+      "pytorch_cuda_bf16": {
+        "benchmark_window_words": 50,
+        "benchmark_single_tokens": 63,
+        "single_window_mean_ms": 26.25,
+        "single_window_p95_ms": 30.88,
+        "batch8_mean_ms_per_window": 3.44
+      }
+    }
+  },
+  "eval_onnx_int8": {
+    "checkpoint": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\baseline_x50_dedup\\best_window_model",
+    "backend": "onnx-int8",
+    "window_size": 50,
+    "stride": 20,
+    "speaker_mode": "keep",
+    "threshold": 0.5215,
+    "holdout_scam_type": null,
+    "tier1_bag": {
+      "num_dialogues": 320,
+      "threshold": 0.5215,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "f1": 0.9937888198757764,
+      "precision": 0.9876543209876543,
+      "recall": 1.0,
+      "accuracy": 0.99375,
+      "fpr": 0.0125,
+      "confusion_matrix": {
+        "tn": 158,
+        "fp": 2,
+        "fn": 0,
+        "tp": 160
+      },
+      "per_type": {
+        "delivery": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 0.975,
+          "mean_max_prob": 0.019271561986533924,
+          "median_max_prob": 0.003121107700280845
+        },
+        "insurance": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 0.975,
+          "mean_max_prob": 0.03217611790751107,
+          "median_max_prob": 0.0033282760996371508
+        },
+        "refund": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999219223856926,
+          "median_max_prob": 0.9999278783798218
+        },
+        "reward": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999267429113388,
+          "median_max_prob": 0.9999285638332367
+        },
+        "ssn": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9999274611473083,
+          "median_max_prob": 0.999928742647171
+        },
+        "support": {
+          "count": 40,
+          "label": 1,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.9985448330640793,
+          "median_max_prob": 0.9999208152294159
+        },
+        "telemarketing": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.011366745887789876,
+          "median_max_prob": 0.004759151255711913
+        },
+        "wrong": {
+          "count": 40,
+          "label": 0,
+          "accuracy": 1.0,
+          "mean_max_prob": 0.0022957331384532154,
+          "median_max_prob": 0.002077146084047854
+        }
+      }
+    },
+    "tier1_bag_raw_asr_no_tags": {
+      "roc_auc": 1.0,
+      "pr_auc": 0.9999999999999999,
+      "f1": 0.9968847352024922,
+      "precision": 0.9937888198757764,
+      "recall": 1.0,
+      "fpr": 0.00625
+    },
+    "tier2_needle": {
+      "num_stitched_pos": 150,
+      "num_stitched_neg": 150,
+      "num_eval_windows": 3083,
+      "window_roc_auc": 0.9733340748626845,
+      "window_pr_auc": 0.9456818129293868,
+      "window_f1": 0.8035190615835777,
+      "top1_hit_rate": 0.9933333333333333,
+      "top1_strong_hit_rate": 0.9933333333333333,
+      "mean_top1_overlap": 0.8901333333333332,
+      "mean_top1_iou": 0.5900969856363701,
+      "mean_needle_window_prob": 0.6774274014868604,
+      "mean_benign_context_prob": 0.0038218008904194914,
+      "mean_benign_control_prob": 0.0041932207951068355,
+      "benign_context_fpr": 0.0,
+      "benign_control_fpr": 0.0006056935190793458,
+      "stitched_bag_roc_auc": 0.982,
+      "stitched_bag_pr_auc": 0.9882618033957717
+    },
+    "tier2_faithfulness_real": {
+      "num_dialogues": 160,
+      "k_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "topk_remaining_max": [
+        0.9995802398771048,
+        0.9970993615686894,
+        0.9934682167135179,
+        0.9871265045600012,
+        0.971903510185075,
+        0.9468751277076081
+      ],
+      "random_remaining_max": [
+        0.9995802398771048,
+        0.999447376690805,
+        0.9987991395872087,
+        0.9978565829864238,
+        0.9957840263299295,
+        0.9924760760550271
+      ],
+      "deletion_auc_gap": 0.01757809618290047,
+      "top1_drop": 0.0024808783084153685,
+      "top2_drop": 0.006112023163586833
+    },
+    "tier2_faithfulness_stitched": {
+      "num_dialogues": 150,
+      "k_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "topk_remaining_max": [
+        0.911237014454479,
+        0.8158315240902205,
+        0.6121797831853231,
+        0.3817565453494899,
+        0.17826047619028637,
+        0.06089983632477621
+      ],
+      "random_remaining_max": [
+        0.911237014454479,
+        0.9029317333085154,
+        0.884322929580463,
+        0.8550108370987778,
+        0.808619658039262,
+        0.7627153365097474
+      ],
+      "deletion_auc_gap": 0.4329344658793339,
+      "top1_drop": 0.0954054903642585,
+      "top2_drop": 0.29905723126915595
+    },
+    "report_html": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\baseline_x50_dedup\\eval_onnx_int8\\report.html"
+  },
+  "full_test_bf16_vs_int8_parity": {
+    "num_test_windows": 3351,
+    "logit_pearson_r": 0.989994,
+    "mean_abs_logit_diff": 0.525,
+    "p95_abs_logit_diff": 2.21962,
+    "max_abs_logit_diff": 10.22028,
+    "mean_abs_prob_diff": 0.02821,
+    "p95_abs_prob_diff": 0.19299,
+    "max_abs_prob_diff": 0.96006
+  },
+  "loto_audit": [
+    {
+      "variant": "holdout_ssn",
+      "best_epoch": 6,
+      "test_bag_roc_auc": 1.0,
+      "test_bag_pr_auc": 1.0,
+      "test_bag_f1": 0.9907120743034056,
+      "needle_window_roc_auc": 0.9415366928810978,
+      "needle_top1_hit": 0.98,
+      "benign_control_fpr": 0.0044444444444444444,
+      "loto_unseen": {
+        "num_dialogues": 200,
+        "threshold": 0.75,
+        "roc_auc": 0.9999999999999999,
+        "pr_auc": 1.0,
+        "f1": 0.963855421686747,
+        "precision": 0.9302325581395349,
+        "recall": 1.0,
+        "accuracy": 0.985,
+        "fpr": 0.01875,
+        "confusion_matrix": {
+          "tn": 157,
+          "fp": 3,
+          "fn": 0,
+          "tp": 40
+        },
+        "per_type": {
+          "delivery": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.975,
+            "mean_max_prob": 0.028292393442825414,
+            "median_max_prob": 0.003765868255868554
+          },
+          "insurance": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.975,
+            "mean_max_prob": 0.032287161116255444,
+            "median_max_prob": 0.004609572235494852
+          },
+          "ssn": {
+            "count": 40,
+            "label": 1,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.9998103380203247,
+            "median_max_prob": 0.9998204708099365
+          },
+          "telemarketing": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.975,
+            "mean_max_prob": 0.041370148659916596,
+            "median_max_prob": 0.0073493351228535175
+          },
+          "wrong": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.0016265265207039193,
+            "median_max_prob": 0.0015011822106316686
+          }
+        }
+      }
+    },
+    {
+      "variant": "holdout_refund",
+      "best_epoch": 5,
+      "test_bag_roc_auc": 1.0,
+      "test_bag_pr_auc": 1.0,
+      "test_bag_f1": 0.9846153846153847,
+      "needle_window_roc_auc": 0.9608094254792555,
+      "needle_top1_hit": 0.99,
+      "benign_control_fpr": 0.0044444444444444444,
+      "loto_unseen": {
+        "num_dialogues": 200,
+        "threshold": 0.75,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.9411764705882353,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "accuracy": 0.975,
+        "fpr": 0.03125,
+        "confusion_matrix": {
+          "tn": 155,
+          "fp": 5,
+          "fn": 0,
+          "tp": 40
+        },
+        "per_type": {
+          "delivery": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.975,
+            "mean_max_prob": 0.034911864198511465,
+            "median_max_prob": 0.00388494529761374
+          },
+          "insurance": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.95,
+            "mean_max_prob": 0.054052292776759714,
+            "median_max_prob": 0.004830302903428674
+          },
+          "refund": {
+            "count": 40,
+            "label": 1,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.9997045621275902,
+            "median_max_prob": 0.999783456325531
+          },
+          "telemarketing": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.95,
+            "mean_max_prob": 0.04948228173307143,
+            "median_max_prob": 0.006292915903031826
+          },
+          "wrong": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.003072719636838883,
+            "median_max_prob": 0.0029824754456058145
+          }
+        }
+      }
+    },
+    {
+      "variant": "holdout_support",
+      "best_epoch": 4,
+      "test_bag_roc_auc": 0.9998828125,
+      "test_bag_pr_auc": 0.9998849693251535,
+      "test_bag_f1": 0.9907120743034056,
+      "needle_window_roc_auc": 0.9487324809981988,
+      "needle_top1_hit": 0.98,
+      "benign_control_fpr": 0.0035555555555555557,
+      "loto_unseen": {
+        "num_dialogues": 200,
+        "threshold": 0.75,
+        "roc_auc": 0.99953125,
+        "pr_auc": 0.9982558139534884,
+        "f1": 0.963855421686747,
+        "precision": 0.9302325581395349,
+        "recall": 1.0,
+        "accuracy": 0.985,
+        "fpr": 0.01875,
+        "confusion_matrix": {
+          "tn": 157,
+          "fp": 3,
+          "fn": 0,
+          "tp": 40
+        },
+        "per_type": {
+          "delivery": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.03593418538803235,
+            "median_max_prob": 0.0038244836032390594
+          },
+          "insurance": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.95,
+            "mean_max_prob": 0.055897031363565476,
+            "median_max_prob": 0.004757489077746868
+          },
+          "support": {
+            "count": 40,
+            "label": 1,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.9936634197831153,
+            "median_max_prob": 0.9994724690914154
+          },
+          "telemarketing": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 0.975,
+            "mean_max_prob": 0.03974106129608117,
+            "median_max_prob": 0.0055549247190356255
+          },
+          "wrong": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.002225296964752488,
+            "median_max_prob": 0.0020507434383034706
+          }
+        }
+      }
+    },
+    {
+      "variant": "holdout_reward",
+      "best_epoch": 6,
+      "test_bag_roc_auc": 0.9984179687500001,
+      "test_bag_pr_auc": 0.9986723602484472,
+      "test_bag_f1": 0.9905362776025236,
+      "needle_window_roc_auc": 0.9392586734619159,
+      "needle_top1_hit": 0.99,
+      "benign_control_fpr": 0.0,
+      "loto_unseen": {
+        "num_dialogues": 200,
+        "threshold": 0.6968,
+        "roc_auc": 0.993671875,
+        "pr_auc": 0.9862804878048781,
+        "f1": 0.961038961038961,
+        "precision": 1.0,
+        "recall": 0.925,
+        "accuracy": 0.985,
+        "fpr": 0.0,
+        "confusion_matrix": {
+          "tn": 160,
+          "fp": 0,
+          "fn": 3,
+          "tp": 37
+        },
+        "per_type": {
+          "delivery": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.0033033976258593613,
+            "median_max_prob": 0.0012071768287569284
+          },
+          "insurance": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.007385090451862197,
+            "median_max_prob": 0.0021512953098863363
+          },
+          "reward": {
+            "count": 40,
+            "label": 1,
+            "accuracy": 0.925,
+            "mean_max_prob": 0.9175818894873373,
+            "median_max_prob": 0.9996317028999329
+          },
+          "telemarketing": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.010786312547861599,
+            "median_max_prob": 0.002673329785466194
+          },
+          "wrong": {
+            "count": 40,
+            "label": 0,
+            "accuracy": 1.0,
+            "mean_max_prob": 0.0010347551680752077,
+            "median_max_prob": 0.0008427449211012572
+          }
+        }
+      }
+    }
+  ]
+}

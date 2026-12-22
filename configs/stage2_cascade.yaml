@@ -1,0 +1,17 @@
+seed: 42
+output_dir: "runs/stage2_cascade"
+
+stage2:
+  embedder_model: "BAAI/bge-small-en-v1.5"
+  qdrant_path: "runs/stage2_qdrant"
+  top_k: 5
+  borderline_low: 0.35
+  borderline_high: 0.85
+  window_size: 50
+  stride: 20
+  min_window_words: 10
+  wide_window_size: 80
+  caution_threshold: 0.50
+  danger_threshold: 0.80
+  consecutive_caution_for_danger: 2
+  scam_template_min_prob: 0.85

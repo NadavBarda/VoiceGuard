@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 runs/
+data/external/
+results/corpus_splits_manifest.json
 *.onnx
 *.onnx.data
 *.safetensors

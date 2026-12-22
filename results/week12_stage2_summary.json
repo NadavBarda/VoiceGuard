@@ -1,0 +1,1648 @@
+{
+  "stage1_checkpoint": "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\runs\\multi_corpus_asr_x50\\best_window_model",
+  "stage1_backend": "onnx-int8",
+  "stage2_config": {
+    "embedder_model": "BAAI/bge-small-en-v1.5",
+    "qdrant_path": "runs/stage2_qdrant",
+    "top_k": 5,
+    "borderline_low": 0.35,
+    "borderline_high": 0.85,
+    "window_size": 50,
+    "stride": 20,
+    "min_window_words": 10,
+    "wide_window_size": 80,
+    "caution_threshold": 0.9490552544593811,
+    "danger_threshold": 0.971294118303464,
+    "consecutive_caution_for_danger": 2,
+    "scam_template_min_prob": 0.85
+  },
+  "rag_build_stats": {
+    "split": "train",
+    "n_records": 8014,
+    "n_windows": 18471,
+    "n_scam_windows": 9204,
+    "n_scam_rejected_low_prob": 4879,
+    "n_scam_templates": 1500,
+    "n_benign_pool": 9239,
+    "n_benign_hard": 1000,
+    "n_benign_templates": 2000,
+    "scam_min_prob": 0.85,
+    "window_size": 50,
+    "stride": 20,
+    "seed": 42
+  },
+  "leakage_check": {
+    "val": {
+      "n_eval": 1677,
+      "n_overlap": 0,
+      "n_scam_overlap": 0,
+      "n_benign_overlap": 0
+    },
+    "test": {
+      "n_eval": 1805,
+      "n_overlap": 0,
+      "n_scam_overlap": 0,
+      "n_benign_overlap": 0
+    }
+  },
+  "val_fusion_stats": {
+    "total_val_calls": 1677,
+    "selected_windows": 1900,
+    "pos_windows": 772,
+    "neg_windows": 1128
+  },
+  "val_calibration_by_mode": {
+    "stage1_only": {
+      "caution_threshold": 0.9025496244430542,
+      "danger_threshold": 0.9738600850105286,
+      "caution_tpr": 0.9508196721311475,
+      "caution_fpr": 0.004432624113475178,
+      "danger_tpr": 0.930783242258652,
+      "danger_fpr": 0.0017730496453900709,
+      "danger_precision_at_target": 0.8413364277269343,
+      "target_prevalence": 0.01,
+      "danger_target_met": 1.0
+    },
+    "stage1_plus_x80": {
+      "caution_threshold": 0.909883975982666,
+      "danger_threshold": 0.9738600850105286,
+      "caution_tpr": 0.9508196721311475,
+      "caution_fpr": 0.004432624113475178,
+      "danger_tpr": 0.9326047358834244,
+      "danger_fpr": 0.0017730496453900709,
+      "danger_precision_at_target": 0.8415972301154993,
+      "target_prevalence": 0.01,
+      "danger_target_met": 1.0
+    },
+    "stage1_plus_rag": {
+      "caution_threshold": 0.9490552544593811,
+      "danger_threshold": 0.9738600850105286,
+      "caution_tpr": 0.9508196721311475,
+      "caution_fpr": 0.005319148936170213,
+      "danger_tpr": 0.9435336976320583,
+      "danger_fpr": 0.0017730496453900709,
+      "danger_precision_at_target": 0.8431442152016,
+      "target_prevalence": 0.01,
+      "danger_target_met": 1.0
+    },
+    "full": {
+      "caution_threshold": 0.9490552544593811,
+      "danger_threshold": 0.971294118303464,
+      "caution_tpr": 0.9508196721311475,
+      "caution_fpr": 0.005319148936170213,
+      "danger_tpr": 0.9398907103825137,
+      "danger_fpr": 0.0017730496453900709,
+      "danger_precision_at_target": 0.8426319218241042,
+      "target_prevalence": 0.01,
+      "danger_target_met": 1.0
+    }
+  },
+  "ablation_multi_corpus_clean": {
+    "n_calls": 1805,
+    "n_scam_calls": 613,
+    "prevalences": [
+      0.01,
+      0.02,
+      0.05,
+      0.5
+    ],
+    "modes": {
+      "stage1_only": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4849,
+        "n_escalated": 0,
+        "escalation_rate": 0.0,
+        "recall": 0.9282218597063622,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.9298531810766721,
+          "fpr": 0.0,
+          "precision_at": {
+            "0.01": 1.0,
+            "0.02": 1.0,
+            "0.05": 1.0,
+            "0.5": 1.0
+          }
+        },
+        "latency_ms_p50": 20.40906999991421,
+        "latency_ms_p95": 26.015382352906112,
+        "latency_ms_mean": 18.531824458650156,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.9282218597063622,
+          "tpr_ci95": [
+            0.9053833605220228,
+            0.9494290375203915
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9282218597063622,
+              "f1": 0.9627749576988155,
+              "f1_ci95": [
+                0.9503424657534246,
+                0.9740585774058578
+              ],
+              "alerts_per_1000_calls": 9.282218597063622,
+              "alerts_per_1000_calls_ci95": [
+                9.053833605220229,
+                9.494290375203915
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9282218597063622,
+              "f1": 0.9627749576988155,
+              "f1_ci95": [
+                0.9503424657534246,
+                0.9740585774058578
+              ],
+              "alerts_per_1000_calls": 18.564437194127244,
+              "alerts_per_1000_calls_ci95": [
+                18.107667210440457,
+                18.98858075040783
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9282218597063622,
+              "f1": 0.9627749576988155,
+              "f1_ci95": [
+                0.9503424657534246,
+                0.9740585774058578
+              ],
+              "alerts_per_1000_calls": 46.41109298531811,
+              "alerts_per_1000_calls_ci95": [
+                45.26916802610115,
+                47.47145187601958
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9282218597063622,
+              "f1": 0.9627749576988155,
+              "f1_ci95": [
+                0.9503424657534246,
+                0.9740585774058578
+              ],
+              "alerts_per_1000_calls": 464.11092985318106,
+              "alerts_per_1000_calls_ci95": [
+                452.6916802610114,
+                474.71451876019574
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "stage1_plus_x80": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4849,
+        "n_escalated": 205,
+        "escalation_rate": 0.042276758094452464,
+        "recall": 0.9314845024469821,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.965742251223491,
+          "fpr": 0.0016778523489932886,
+          "precision_at": {
+            "0.01": 0.8532425354094975,
+            "0.02": 0.9215475789369211,
+            "0.05": 0.968044798191391,
+            "0.5": 0.9982656424620521
+          }
+        },
+        "latency_ms_p50": 20.321188888879583,
+        "latency_ms_p95": 31.52084313724347,
+        "latency_ms_mean": 19.764947535575054,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.9314845024469821,
+          "tpr_ci95": [
+            0.90942088091354,
+            0.9519168026101141
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9314845024469821,
+              "f1": 0.9645270270270271,
+              "f1_ci95": [
+                0.9525618034115045,
+                0.9753659860353224
+              ],
+              "alerts_per_1000_calls": 9.31484502446982,
+              "alerts_per_1000_calls_ci95": [
+                9.0942088091354,
+                9.519168026101141
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9314845024469821,
+              "f1": 0.9645270270270271,
+              "f1_ci95": [
+                0.9525618034115045,
+                0.9753659860353224
+              ],
+              "alerts_per_1000_calls": 18.62969004893964,
+              "alerts_per_1000_calls_ci95": [
+                18.1884176182708,
+                19.038336052202283
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9314845024469821,
+              "f1": 0.9645270270270271,
+              "f1_ci95": [
+                0.9525618034115045,
+                0.9753659860353224
+              ],
+              "alerts_per_1000_calls": 46.574225122349105,
+              "alerts_per_1000_calls_ci95": [
+                45.471044045677004,
+                47.59584013050571
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9314845024469821,
+              "f1": 0.9645270270270271,
+              "f1_ci95": [
+                0.9525618034115045,
+                0.9753659860353224
+              ],
+              "alerts_per_1000_calls": 465.74225122349105,
+              "alerts_per_1000_calls_ci95": [
+                454.71044045677,
+                475.95840130505707
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "stage1_plus_rag": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4849,
+        "n_escalated": 205,
+        "escalation_rate": 0.042276758094452464,
+        "recall": 0.9510603588907015,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.9706362153344209,
+          "fpr": 0.0016778523489932886,
+          "precision_at": {
+            "0.01": 0.8538743628207567,
+            "0.02": 0.921912249094648,
+            "0.05": 0.9682007934102718,
+            "0.5": 0.9982743720318776
+          }
+        },
+        "latency_ms_p50": 20.239661538443425,
+        "latency_ms_p95": 28.201799999987998,
+        "latency_ms_mean": 19.57075281501648,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.9510603588907015,
+          "tpr_ci95": [
+            0.9322593800978793,
+            0.967373572593801
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 9.510603588907015,
+              "alerts_per_1000_calls_ci95": [
+                9.322593800978792,
+                9.67373572593801
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 19.02120717781403,
+              "alerts_per_1000_calls_ci95": [
+                18.645187601957584,
+                19.34747145187602
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 47.55301794453508,
+              "alerts_per_1000_calls_ci95": [
+                46.61296900489397,
+                48.368678629690045
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 475.53017944535077,
+              "alerts_per_1000_calls_ci95": [
+                466.1296900489396,
+                483.6867862969005
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "full": {
+        "threshold": 0.971294118303464,
+        "n_windows": 4849,
+        "n_escalated": 205,
+        "escalation_rate": 0.042276758094452464,
+        "recall": 0.9510603588907015,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.9706362153344209,
+          "fpr": 0.0016778523489932886,
+          "precision_at": {
+            "0.01": 0.8538743628207567,
+            "0.02": 0.921912249094648,
+            "0.05": 0.9682007934102718,
+            "0.5": 0.9982743720318776
+          }
+        },
+        "latency_ms_p50": 19.992780000029597,
+        "latency_ms_p95": 30.484662499986825,
+        "latency_ms_mean": 21.02317024128517,
+        "prevalence_metrics": {
+          "threshold": 0.971294118303464,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.9510603588907015,
+          "tpr_ci95": [
+            0.9322593800978793,
+            0.967373572593801
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 9.510603588907015,
+              "alerts_per_1000_calls_ci95": [
+                9.322593800978792,
+                9.67373572593801
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 19.02120717781403,
+              "alerts_per_1000_calls_ci95": [
+                18.645187601957584,
+                19.34747145187602
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 47.55301794453508,
+              "alerts_per_1000_calls_ci95": [
+                46.61296900489397,
+                48.368678629690045
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9510603588907015,
+              "f1": 0.9749163879598662,
+              "f1_ci95": [
+                0.9649420900330711,
+                0.9834162520729685
+              ],
+              "alerts_per_1000_calls": 475.53017944535077,
+              "alerts_per_1000_calls_ci95": [
+                466.1296900489396,
+                483.6867862969005
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      }
+    },
+    "output_files": [
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\multi_corpus_clean\\cascade_ablation.json",
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\multi_corpus_clean\\cascade_ablation.md"
+    ]
+  },
+  "ablation_bothbosu_clean": {
+    "n_calls": 320,
+    "n_scam_calls": 160,
+    "prevalences": [
+      0.01,
+      0.02,
+      0.05,
+      0.5
+    ],
+    "modes": {
+      "stage1_only": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 3351,
+        "n_escalated": 0,
+        "escalation_rate": 0.0,
+        "recall": 0.8875,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.89375,
+          "fpr": 0.0,
+          "precision_at": {
+            "0.01": 1.0,
+            "0.02": 1.0,
+            "0.05": 1.0,
+            "0.5": 1.0
+          }
+        },
+        "latency_ms_p50": 20.93297777779905,
+        "latency_ms_p95": 25.351380000029167,
+        "latency_ms_mean": 21.295378782451408,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 160,
+          "n_neg": 160,
+          "tpr": 0.8875,
+          "tpr_ci95": [
+            0.8375,
+            0.93125
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.8875,
+              "f1": 0.9403973509933775,
+              "f1_ci95": [
+                0.9115646258503401,
+                0.964401294498382
+              ],
+              "alerts_per_1000_calls": 8.875,
+              "alerts_per_1000_calls_ci95": [
+                8.375,
+                9.3125
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.8875,
+              "f1": 0.9403973509933775,
+              "f1_ci95": [
+                0.9115646258503401,
+                0.964401294498382
+              ],
+              "alerts_per_1000_calls": 17.75,
+              "alerts_per_1000_calls_ci95": [
+                16.75,
+                18.625
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.8875,
+              "f1": 0.9403973509933775,
+              "f1_ci95": [
+                0.9115646258503401,
+                0.964401294498382
+              ],
+              "alerts_per_1000_calls": 44.375,
+              "alerts_per_1000_calls_ci95": [
+                41.875,
+                46.56250000000001
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.8875,
+              "f1": 0.9403973509933775,
+              "f1_ci95": [
+                0.9115646258503401,
+                0.964401294498382
+              ],
+              "alerts_per_1000_calls": 443.75,
+              "alerts_per_1000_calls_ci95": [
+                418.75,
+                465.625
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "stage1_plus_x80": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 3351,
+        "n_escalated": 197,
+        "escalation_rate": 0.058788421366756195,
+        "recall": 0.9,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.96875,
+          "fpr": 0.0,
+          "precision_at": {
+            "0.01": 1.0,
+            "0.02": 1.0,
+            "0.05": 1.0,
+            "0.5": 1.0
+          }
+        },
+        "latency_ms_p50": 21.06458181821257,
+        "latency_ms_p95": 45.15354999978172,
+        "latency_ms_mean": 22.981037809606622,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 160,
+          "n_neg": 160,
+          "tpr": 0.9,
+          "tpr_ci95": [
+            0.8529687499999999,
+            0.94375
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9,
+              "f1": 0.9473684210526316,
+              "f1_ci95": [
+                0.9206479206479207,
+                0.9710610932475884
+              ],
+              "alerts_per_1000_calls": 9.000000000000002,
+              "alerts_per_1000_calls_ci95": [
+                8.5296875,
+                9.4375
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9,
+              "f1": 0.9473684210526316,
+              "f1_ci95": [
+                0.9206479206479207,
+                0.9710610932475884
+              ],
+              "alerts_per_1000_calls": 18.000000000000004,
+              "alerts_per_1000_calls_ci95": [
+                17.059375,
+                18.875
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9,
+              "f1": 0.9473684210526316,
+              "f1_ci95": [
+                0.9206479206479207,
+                0.9710610932475884
+              ],
+              "alerts_per_1000_calls": 45.00000000000001,
+              "alerts_per_1000_calls_ci95": [
+                42.6484375,
+                47.1875
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.9,
+              "f1": 0.9473684210526316,
+              "f1_ci95": [
+                0.9206479206479207,
+                0.9710610932475884
+              ],
+              "alerts_per_1000_calls": 450.0,
+              "alerts_per_1000_calls_ci95": [
+                426.484375,
+                471.875
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "stage1_plus_rag": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 3351,
+        "n_escalated": 197,
+        "escalation_rate": 0.058788421366756195,
+        "recall": 0.96875,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.98125,
+          "fpr": 0.0,
+          "precision_at": {
+            "0.01": 1.0,
+            "0.02": 1.0,
+            "0.05": 1.0,
+            "0.5": 1.0
+          }
+        },
+        "latency_ms_p50": 20.948800000041956,
+        "latency_ms_p95": 57.261191666657396,
+        "latency_ms_mean": 23.634905132797453,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 160,
+          "n_neg": 160,
+          "tpr": 0.96875,
+          "tpr_ci95": [
+            0.94046875,
+            0.9907812499999998
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 9.6875,
+              "alerts_per_1000_calls_ci95": [
+                9.4046875,
+                9.907812499999999
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 19.375,
+              "alerts_per_1000_calls_ci95": [
+                18.809375,
+                19.815624999999997
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 48.4375,
+              "alerts_per_1000_calls_ci95": [
+                47.0234375,
+                49.53906249999999
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 484.375,
+              "alerts_per_1000_calls_ci95": [
+                470.234375,
+                495.39062499999994
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      },
+      "full": {
+        "threshold": 0.971294118303464,
+        "n_windows": 3351,
+        "n_escalated": 197,
+        "escalation_rate": 0.058788421366756195,
+        "recall": 0.96875,
+        "fpr": 0.0,
+        "precision_at": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0
+        },
+        "hysteresis_danger": {
+          "recall": 0.98125,
+          "fpr": 0.0,
+          "precision_at": {
+            "0.01": 1.0,
+            "0.02": 1.0,
+            "0.05": 1.0,
+            "0.5": 1.0
+          }
+        },
+        "latency_ms_p50": 20.92001999999411,
+        "latency_ms_p95": 83.18351309506917,
+        "latency_ms_mean": 25.324503043868912,
+        "prevalence_metrics": {
+          "threshold": 0.971294118303464,
+          "n_pos": 160,
+          "n_neg": 160,
+          "tpr": 0.96875,
+          "tpr_ci95": [
+            0.94046875,
+            0.9907812499999998
+          ],
+          "fpr": 0.0,
+          "fpr_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 9.6875,
+              "alerts_per_1000_calls_ci95": [
+                9.4046875,
+                9.907812499999999
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 19.375,
+              "alerts_per_1000_calls_ci95": [
+                18.809375,
+                19.815624999999997
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 48.4375,
+              "alerts_per_1000_calls_ci95": [
+                47.0234375,
+                49.53906249999999
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 1.0,
+              "precision_ci95": [
+                1.0,
+                1.0
+              ],
+              "recall": 0.96875,
+              "f1": 0.9841269841269841,
+              "f1_ci95": [
+                0.9693185354216367,
+                0.9953668105912739
+              ],
+              "alerts_per_1000_calls": 484.375,
+              "alerts_per_1000_calls_ci95": [
+                470.234375,
+                495.39062499999994
+              ],
+              "false_alerts_per_1000_calls": 0.0
+            }
+          }
+        }
+      }
+    },
+    "output_files": [
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\bothbosu_clean\\cascade_ablation.json",
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\bothbosu_clean\\cascade_ablation.md"
+    ]
+  },
+  "ablation_multi_corpus_wer20": {
+    "n_calls": 1805,
+    "n_scam_calls": 613,
+    "prevalences": [
+      0.01,
+      0.02,
+      0.05,
+      0.5
+    ],
+    "modes": {
+      "stage1_only": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4639,
+        "n_escalated": 0,
+        "escalation_rate": 0.0,
+        "recall": 0.8270799347471451,
+        "fpr": 0.0016778523489932886,
+        "precision_at": {
+          "0.01": 0.8327532181921904,
+          "0.02": 0.9095840269228107,
+          "0.05": 0.9628862497171937,
+          "0.5": 0.9979754611357894
+        },
+        "hysteresis_danger": {
+          "recall": 0.8287112561174551,
+          "fpr": 0.0016778523489932886,
+          "precision_at": {
+            "0.01": 0.8330274724518854,
+            "0.02": 0.9097459473265126,
+            "0.05": 0.9629566019432916,
+            "0.5": 0.9979794383959444
+          }
+        },
+        "latency_ms_p50": 15.500215384515915,
+        "latency_ms_p95": 17.28395454549834,
+        "latency_ms_mean": 13.610386785953835,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.8270799347471451,
+          "tpr_ci95": [
+            0.799347471451876,
+            0.8548123980424144
+          ],
+          "fpr": 0.0016778523489932886,
+          "fpr_ci95": [
+            0.0,
+            0.0041946308724832215
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 0.8327532181921904,
+              "precision_ci95": [
+                0.6615053506002297,
+                1.0
+              ],
+              "recall": 0.8270799347471451,
+              "f1": 0.8299068808731583,
+              "f1_ci95": [
+                0.7288824724346666,
+                0.9121561668145519
+              ],
+              "alerts_per_1000_calls": 9.931873172974807,
+              "alerts_per_1000_calls_ci95": [
+                8.213295269168027,
+                12.652684563758388
+              ],
+              "false_alerts_per_1000_calls": 1.6610738255033557
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 0.9095840269228107,
+              "precision_ci95": [
+                0.7979142787032483,
+                1.0
+              ],
+              "recall": 0.8270799347471451,
+              "f1": 0.8663722104430176,
+              "f1_ci95": [
+                0.8075264112140396,
+                0.9121561668145519
+              ],
+              "alerts_per_1000_calls": 18.185893996956324,
+              "alerts_per_1000_calls_ci95": [
+                16.426590538336054,
+                21.110738255033553
+              ],
+              "false_alerts_per_1000_calls": 1.6442953020134228
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 0.9628862497171937,
+              "precision_ci95": [
+                0.9105761744930221,
+                1.0
+              ],
+              "recall": 0.8270799347471451,
+              "f1": 0.8898312197147388,
+              "f1_ci95": [
+                0.8593687427507067,
+                0.9140832595217007
+              ],
+              "alerts_per_1000_calls": 42.947956468900884,
+              "alerts_per_1000_calls_ci95": [
+                40.82177814029364,
+                46.178249915149394
+              ],
+              "false_alerts_per_1000_calls": 1.593959731543624
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 0.9979754611357894,
+              "precision_ci95": [
+                0.994857853674511,
+                1.0
+              ],
+              "recall": 0.8270799347471451,
+              "f1": 0.9045264939764986,
+              "f1_ci95": [
+                0.8874209726796145,
+                0.9215259000168057
+              ],
+              "alerts_per_1000_calls": 414.37889354806924,
+              "alerts_per_1000_calls_ci95": [
+                400.9012640003504,
+                428.6535371755149
+              ],
+              "false_alerts_per_1000_calls": 0.8389261744966443
+            }
+          }
+        }
+      },
+      "stage1_plus_x80": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4639,
+        "n_escalated": 195,
+        "escalation_rate": 0.04203492131924984,
+        "recall": 0.8287112561174551,
+        "fpr": 0.0016778523489932886,
+        "precision_at": {
+          "0.01": 0.8330274724518854,
+          "0.02": 0.9097459473265126,
+          "0.05": 0.9629566019432916,
+          "0.5": 0.9979794383959444
+        },
+        "hysteresis_danger": {
+          "recall": 0.8939641109298532,
+          "fpr": 0.0041946308724832215,
+          "precision_at": {
+            "0.01": 0.6828153631784214,
+            "0.02": 0.8130634639488873,
+            "0.05": 0.9181461548300586,
+            "0.5": 0.9953297444235015
+          }
+        },
+        "latency_ms_p50": 15.369633333345215,
+        "latency_ms_p95": 17.589278571514505,
+        "latency_ms_mean": 14.226194632474096,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.8287112561174551,
+          "tpr_ci95": [
+            0.8001223491027732,
+            0.857300163132137
+          ],
+          "fpr": 0.0016778523489932886,
+          "fpr_ci95": [
+            0.0,
+            0.0041946308724832215
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 0.8330274724518854,
+              "precision_ci95": [
+                0.6619548584496392,
+                1.0
+              ],
+              "recall": 0.8287112561174551,
+              "f1": 0.8308637587935285,
+              "f1_ci95": [
+                0.7298129890563785,
+                0.9121561668145519
+              ],
+              "alerts_per_1000_calls": 9.948186386677905,
+              "alerts_per_1000_calls_ci95": [
+                8.254486133768353,
+                12.652684563758388
+              ],
+              "false_alerts_per_1000_calls": 1.6610738255033557
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 0.9097459473265126,
+              "precision_ci95": [
+                0.7982378911462503,
+                1.0
+              ],
+              "recall": 0.8287112561174551,
+              "f1": 0.8673399670272848,
+              "f1_ci95": [
+                0.8085163426203392,
+                0.9121561668145519
+              ],
+              "alerts_per_1000_calls": 18.218520424362524,
+              "alerts_per_1000_calls_ci95": [
+                16.508972267536706,
+                21.110738255033553
+              ],
+              "false_alerts_per_1000_calls": 1.6442953020134228
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 0.9629566019432916,
+              "precision_ci95": [
+                0.9107395567239137,
+                1.0
+              ],
+              "recall": 0.8287112561174551,
+              "f1": 0.8908045892465462,
+              "f1_ci95": [
+                0.8604990890433962,
+                0.9144682910650451
+              ],
+              "alerts_per_1000_calls": 43.02952253741638,
+              "alerts_per_1000_calls_ci95": [
+                40.90334420880914,
+                46.27894500585743
+              ],
+              "false_alerts_per_1000_calls": 1.593959731543624
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 0.9979794383959444,
+              "precision_ci95": [
+                0.9948681165114193,
+                1.0
+              ],
+              "recall": 0.8287112561174551,
+              "f1": 0.9055028270046611,
+              "f1_ci95": [
+                0.8879493479368926,
+                0.9227304554834056
+              ],
+              "alerts_per_1000_calls": 415.1945542332242,
+              "alerts_per_1000_calls_ci95": [
+                401.32832258558966,
+                429.90087532982255
+              ],
+              "false_alerts_per_1000_calls": 0.8389261744966443
+            }
+          }
+        }
+      },
+      "stage1_plus_rag": {
+        "threshold": 0.9738600850105286,
+        "n_windows": 4639,
+        "n_escalated": 195,
+        "escalation_rate": 0.04203492131924984,
+        "recall": 0.8548123980424144,
+        "fpr": 0.0016778523489932886,
+        "precision_at": {
+          "0.01": 0.8372963422709931,
+          "0.02": 0.9122599980720978,
+          "0.05": 0.9640470318041926,
+          "0.5": 0.9980410140708239
+        },
+        "hysteresis_danger": {
+          "recall": 0.9151712887438825,
+          "fpr": 0.0041946308724832215,
+          "precision_at": {
+            "0.01": 0.6878712787263654,
+            "0.02": 0.8166008667756751,
+            "0.05": 0.9198909961799141,
+            "0.5": 0.9954374740427255
+          }
+        },
+        "latency_ms_p50": 15.41119090903852,
+        "latency_ms_p95": 17.848581818146737,
+        "latency_ms_mean": 14.935009959042755,
+        "prevalence_metrics": {
+          "threshold": 0.9738600850105286,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.8548123980424144,
+          "tpr_ci95": [
+            0.8287112561174551,
+            0.8817699836867863
+          ],
+          "fpr": 0.0016778523489932886,
+          "fpr_ci95": [
+            0.0,
+            0.0041946308724832215
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 0.8372963422709931,
+              "precision_ci95": [
+                0.6685570111288773,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.8459637104365338,
+              "f1_ci95": [
+                0.7436090305701535,
+                0.9283216783216783
+              ],
+              "alerts_per_1000_calls": 10.2091978059275,
+              "alerts_per_1000_calls_ci95": [
+                8.450244698205546,
+                12.897382769304881
+              ],
+              "false_alerts_per_1000_calls": 1.6610738255033557
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 0.9122599980720978,
+              "precision_ci95": [
+                0.802970622153469,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.8826023860763698,
+              "f1_ci95": [
+                0.8224891266778995,
+                0.9283216783216783
+              ],
+              "alerts_per_1000_calls": 18.74054326286171,
+              "alerts_per_1000_calls_ci95": [
+                16.900489396411093,
+                21.586411448810452
+              ],
+              "false_alerts_per_1000_calls": 1.6442953020134228
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 0.9640470318041926,
+              "precision_ci95": [
+                0.91312055917653,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.9061495809510822,
+              "f1_ci95": [
+                0.875093401680381,
+                0.9311246730601569
+              ],
+              "alerts_per_1000_calls": 44.33457963366434,
+              "alerts_per_1000_calls_ci95": [
+                42.23254267164457,
+                47.450740458412255
+              ],
+              "false_alerts_per_1000_calls": 1.593959731543624
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 0.9980410140708239,
+              "precision_ci95": [
+                0.9950172860672002,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.9208908022675504,
+              "f1_ci95": [
+                0.9059180383664523,
+                0.9356540806467702
+              ],
+              "alerts_per_1000_calls": 428.24512519570385,
+              "alerts_per_1000_calls_ci95": [
+                415.38274809222986,
+                441.9353773662371
+              ],
+              "false_alerts_per_1000_calls": 0.8389261744966443
+            }
+          }
+        }
+      },
+      "full": {
+        "threshold": 0.971294118303464,
+        "n_windows": 4639,
+        "n_escalated": 195,
+        "escalation_rate": 0.04203492131924984,
+        "recall": 0.8548123980424144,
+        "fpr": 0.0016778523489932886,
+        "precision_at": {
+          "0.01": 0.8372963422709931,
+          "0.02": 0.9122599980720978,
+          "0.05": 0.9640470318041926,
+          "0.5": 0.9980410140708239
+        },
+        "hysteresis_danger": {
+          "recall": 0.9135399673735726,
+          "fpr": 0.0041946308724832215,
+          "precision_at": {
+            "0.01": 0.6874880916211359,
+            "0.02": 0.8163335188117965,
+            "0.05": 0.91975942294576,
+            "0.5": 0.9954293639135979
+          }
+        },
+        "latency_ms_p50": 15.418930769206222,
+        "latency_ms_p95": 18.440231110192432,
+        "latency_ms_mean": 16.218387173971355,
+        "prevalence_metrics": {
+          "threshold": 0.971294118303464,
+          "n_pos": 613,
+          "n_neg": 1192,
+          "tpr": 0.8548123980424144,
+          "tpr_ci95": [
+            0.8287112561174551,
+            0.8809135399673735
+          ],
+          "fpr": 0.0016778523489932886,
+          "fpr_ci95": [
+            0.0,
+            0.0041946308724832215
+          ],
+          "n_bootstrap": 500,
+          "prevalences": {
+            "0.01": {
+              "prevalence": 0.01,
+              "precision": 0.8372963422709931,
+              "precision_ci95": [
+                0.6683298726423079,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.8459637104365338,
+              "f1_ci95": [
+                0.743130738703652,
+                0.9297481652529779
+              ],
+              "alerts_per_1000_calls": 10.2091978059275,
+              "alerts_per_1000_calls_ci95": [
+                8.450244698205546,
+                12.905131545813854
+              ],
+              "false_alerts_per_1000_calls": 1.6610738255033557
+            },
+            "0.02": {
+              "prevalence": 0.02,
+              "precision": 0.9122599980720978,
+              "precision_ci95": [
+                0.8028083679118998,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.8826023860763698,
+              "f1_ci95": [
+                0.8220310132065697,
+                0.9297481652529779
+              ],
+              "alerts_per_1000_calls": 18.74054326286171,
+              "alerts_per_1000_calls_ci95": [
+                16.900489396411093,
+                21.615632219144487
+              ],
+              "false_alerts_per_1000_calls": 1.6442953020134228
+            },
+            "0.05": {
+              "prevalence": 0.05,
+              "precision": 0.9640470318041926,
+              "precision_ci95": [
+                0.9130391651582229,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.9061495809510822,
+              "f1_ci95": [
+                0.8758639857495011,
+                0.9311246730601569
+              ],
+              "alerts_per_1000_calls": 44.33457963366434,
+              "alerts_per_1000_calls_ci95": [
+                42.23254267164457,
+                47.41106253489823
+              ],
+              "false_alerts_per_1000_calls": 1.593959731543624
+            },
+            "0.5": {
+              "prevalence": 0.5,
+              "precision": 0.9980410140708239,
+              "precision_ci95": [
+                0.9950121976909319,
+                1.0
+              ],
+              "recall": 0.8548123980424144,
+              "f1": 0.9208908022675504,
+              "f1_ci95": [
+                0.9053539909754956,
+                0.9353930105704952
+              ],
+              "alerts_per_1000_calls": 428.24512519570385,
+              "alerts_per_1000_calls_ci95": [
+                414.77509114597586,
+                442.12357122524276
+              ],
+              "false_alerts_per_1000_calls": 0.8389261744966443
+            }
+          }
+        }
+      }
+    },
+    "output_files": [
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\multi_corpus_wer20\\cascade_ablation.json",
+      "C:\\Users\\ASUS\\orca\\workspaces\\VoiceGuard\\burbot\\results\\week12_stage2_cascade\\multi_corpus_wer20\\cascade_ablation.md"
+    ]
+  }
+}
