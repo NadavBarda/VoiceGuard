@@ -1,0 +1,93 @@
+seed: 42
+output_dir: "runs/multi_corpus_asr_x50"
+
+data:
+  dataset_name: "BothBosu/scam-dialogue"
+  val_ratio: 0.15
+  stratify_by: "type"
+  deduplicate_train: true
+  holdout_scam_type: null
+  speaker_mode: "keep"
+  speaker_tag_dropout: 0.45
+  asr_noise_prob: 0.35
+  asr_wer: 0.15
+  stitch_train_prob: 0.25
+  stitch_benign_control_prob: 0.25
+  needle_min_words: 45
+  needle_max_words: 110
+  val_needle_pos: 100
+  val_needle_neg: 100
+  test_needle_pos: 150
+  test_needle_neg: 150
+
+windowing:
+  window_size: 50
+  stride: 20
+  stride_ratio: 0.4
+  min_window_words: 10
+  right_align_tail: true
+  train_jitter_ratio: 0.20
+  max_token_length: 128
+
+model:
+  backbone: "microsoft/deberta-v3-small"
+  dropout: 0.1
+  pooling: "lse"
+  lse_temperature: 3.0
+  lse_normalize_by_bag_size: true
+  topk: 2
+  max_windows_per_chunk: 32
+  gradient_checkpointing: false
+
+loss:
+  neg_instance_weight: 0.30
+  pos_sparsity_weight: 0.05
+
+training:
+  epochs: 6
+  batch_size_bags: 4
+  grad_accum_steps: 4
+  encoder_lr: 2.0e-5
+  head_lr: 8.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  max_grad_norm: 1.0
+  precision: "bf16"
+  early_stopping_patience: 3
+  num_workers: 0
+
+inference:
+  high_threshold: 0.70
+  low_threshold: 0.45
+  consecutive_windows: 2
+  cooldown_windows: 2
+
+multi_corpus:
+  sources: ["bothbosu", "menaattia", "fraud_call"]
+  host_sources: ["bothbosu", "menaattia"]
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  bothbosu_val_ratio: 0.15
+  min_spoken_words: 5
+  deduplicate: true
+  remove_label_conflicts: true
+  short_call_word_threshold: 50
+  short_call_stitch_prob: 0.40
+  benign_control_prob: 0.35
+  balance_domains: true
+  asr_noise_prob: 0.35
+  asr_wer_min: 0.05
+  asr_wer_max: 0.20
+  epochs: 6
+  seed: 42
+  val_needle_pos: 100
+  val_needle_neg: 100
+  samples_per_epoch: 2400
+
+asr_bench:
+  wer_levels: [0.0, 0.10, 0.20]
+  whisper_model: "base.en"
+  robocall_max_samples: 150
+  chunk_sec: 3.0
+  seed: 42

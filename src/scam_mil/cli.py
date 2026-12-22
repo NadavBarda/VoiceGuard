@@ -6,7 +6,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 import typer
 from rich.console import Console
@@ -308,6 +308,180 @@ def infer(
     console.print(
         f"[bold]Stream finished[/bold] | total_words={detector._total_words} | alerts_fired={alerts_fired}"
     )
+
+
+@app.command("eval-ood")
+def eval_ood(
+    checkpoint: Path = typer.Option(..., "--checkpoint", help="Path to standalone `best_window_model/`."),
+    output_dir: Path = typer.Option(Path("results/ood_eval"), "--output-dir", "-o"),
+    manifest: Optional[Path] = typer.Option(None, "--manifest", help="Optional frozen split manifest JSON."),
+    backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("pytorch", "--backend"),
+    device: str = typer.Option("auto", "--device"),
+    include_tfidf: bool = typer.Option(True, "--tfidf/--no-tfidf", help="Also run Window TF-IDF OOD baseline."),
+) -> None:
+    """Evaluate a Stage 1 checkpoint across BothBosu, menaattia, and Fraud_Call OOD splits."""
+    from scam_mil.data.multi_corpus import (
+        MultiCorpusConfig,
+        build_frozen_multi_corpus_splits,
+        load_split_manifest,
+        save_split_manifest,
+    )
+    from scam_mil.evaluation.ood_eval import evaluate_ood_suite, evaluate_tfidf_ood_baseline
+
+    splits = load_split_manifest(manifest) if (manifest and manifest.exists()) else build_frozen_multi_corpus_splits(MultiCorpusConfig())
+    if manifest is not None and not manifest.exists():
+        save_split_manifest(splits, manifest)
+
+    predictor = load_predictor(checkpoint, backend=backend, device=device)
+    src_thr = float(predictor.metadata.get("best_f1_threshold", 0.50))
+    win_size = int(predictor.metadata.get("window_size", 50))
+    stride = int(predictor.metadata.get("stride", 20))
+    summary = evaluate_ood_suite(
+        predictor=predictor,
+        splits=splits,
+        output_dir=output_dir,
+        source_threshold=src_thr,
+        window_size=win_size,
+        stride=stride,
+        console=console,
+    )
+    if include_tfidf:
+        train_bb = splits.by_source("train").get("bothbosu", [])
+        val_bb = splits.by_source("val").get("bothbosu", [])
+        tfidf_res = evaluate_tfidf_ood_baseline(
+            train_records=train_bb,
+            val_records=val_bb,
+            test_by_corpus=splits.by_source("test"),
+            window_size=win_size,
+            stride=stride,
+        )
+        (output_dir / "tfidf_ood_baseline.json").write_text(json.dumps(tfidf_res, indent=2), encoding="utf-8")
+    console.print(f"[bold green]OOD evaluation saved to:[/bold green] {output_dir} (corpora={len(summary.get('corpora', {}))})")
+
+
+@app.command("train-multi")
+def train_multi(
+    config: Path = typer.Option(Path("configs/multi_corpus_x50.yaml"), "--config", "-c"),
+    manifest: Optional[Path] = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
+    init_checkpoint: Optional[Path] = typer.Option(None, "--init-checkpoint"),
+    set_override: list[str] = typer.Option([], "--set", "-s"),
+) -> None:
+    """Train a domain-balanced multi-corpus MIL detector on BothBosu + menaattia + Fraud_Call."""
+    from scam_mil.data.multi_corpus import (
+        build_frozen_multi_corpus_splits,
+        load_split_manifest,
+        save_split_manifest,
+        train_multi_corpus_model,
+    )
+
+    cfg = load_config(config, overrides=set_override)
+    if manifest and manifest.exists():
+        splits = load_split_manifest(manifest)
+    else:
+        splits = build_frozen_multi_corpus_splits(cfg.multi_corpus)
+        if manifest:
+            save_split_manifest(splits, manifest)
+    res = train_multi_corpus_model(
+        app_cfg=cfg,
+        multi_cfg=cfg.multi_corpus,
+        splits=splits,
+        output_dir=Path(cfg.output_dir),
+        init_checkpoint=init_checkpoint,
+        console=console,
+    )
+    console.print(f"[bold green]Multi-corpus training complete:[/bold green] {res['best_checkpoint']}")
+
+
+@app.command("bench-asr")
+def bench_asr(
+    checkpoint: Path = typer.Option(..., "--checkpoint", help="Path to standalone `best_window_model/`."),
+    manifest: Path = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
+    output_dir: Path = typer.Option(Path("results/asr_bench"), "--output-dir", "-o"),
+    backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("onnx-int8", "--backend"),
+    whisper_model: str = typer.Option("base.en", "--whisper-model"),
+    robocall_max: int = typer.Option(150, "--robocall-max"),
+) -> None:
+    """Run synthetic WER (0/10/20%) sweep and real Whisper robocall benchmark."""
+    from scam_mil.audio.robocall_loader import load_robocall_dataset
+    from scam_mil.audio.whisper_pipeline import FasterWhisperTranscriber
+    from scam_mil.data.multi_corpus import load_split_manifest
+    from scam_mil.evaluation.asr_eval import (
+        run_robocall_whisper_eval,
+        run_synthetic_wer_sweep,
+        save_asr_benchmark_report,
+    )
+
+    splits = load_split_manifest(manifest)
+    predictor = load_predictor(checkpoint, backend=backend, device="auto" if backend == "pytorch" else "cpu")
+    thr = float(predictor.metadata.get("best_f1_threshold", 0.50))
+    test_by = {k: [r.to_dialogue_record() for r in v] for k, v in splits.by_source("test").items()}
+    wer_report = run_synthetic_wer_sweep(predictor, test_by, threshold=thr, wer_levels=(0.0, 0.10, 0.20))
+
+    samples = load_robocall_dataset(max_samples=robocall_max, download_audio=True)
+    transcriber = FasterWhisperTranscriber(model_size=whisper_model)
+    robo_report = run_robocall_whisper_eval(predictor, samples, transcriber=transcriber, threshold=thr)
+    save_asr_benchmark_report(output_dir, wer_report=wer_report, robocall_report=robo_report)
+    console.print(f"[bold green]ASR benchmark saved to:[/bold green] {output_dir}")
+
+
+@app.command("build-rag")
+def build_rag(
+    checkpoint: Path = typer.Option(..., "--checkpoint"),
+    manifest: Path = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
+    qdrant_path: Path = typer.Option(Path("runs/stage2_qdrant"), "--qdrant-path"),
+    embedder_model: str = typer.Option("BAAI/bge-small-en-v1.5", "--embedder"),
+    backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("onnx-int8", "--backend"),
+) -> None:
+    """Build train-only embedded Qdrant dual-template RAG index (zero val/test leakage)."""
+    from scam_mil.data.multi_corpus import load_split_manifest
+    from scam_mil.verifier.rag_index import DualTemplateRAGIndex, SentenceTransformerEmbedder
+
+    splits = load_split_manifest(manifest)
+    predictor = load_predictor(checkpoint, backend=backend, device="auto" if backend == "pytorch" else "cpu")
+    embedder = SentenceTransformerEmbedder(model_name=embedder_model, device="cpu")
+    index = DualTemplateRAGIndex(embedder=embedder, qdrant_path=qdrant_path)
+    stats = index.build_from_train_records(
+        [r.to_dialogue_record() for r in splits.train],
+        predictor=predictor,
+        split_name="train",
+    )
+    index.save_manifest()
+    index.close()
+    console.print_json(json.dumps(stats, indent=2))
+
+
+@app.command("eval-cascade")
+def eval_cascade(
+    checkpoint: Path = typer.Option(..., "--checkpoint"),
+    manifest: Path = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
+    qdrant_path: Path = typer.Option(Path("runs/stage2_qdrant"), "--qdrant-path"),
+    fusion_path: Path = typer.Option(Path("runs/stage2_cascade/fusion_model.json"), "--fusion-path"),
+    output_dir: Path = typer.Option(Path("results/stage2_cascade"), "--output-dir", "-o"),
+    backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("onnx-int8", "--backend"),
+) -> None:
+    """Run Stage 1 vs Stage 1+2 (RAG + X=80) cascade ablation across 1%-50% scam prevalence."""
+    from scam_mil.data.multi_corpus import load_split_manifest
+    from scam_mil.evaluation.base_rate import run_cascade_ablation
+    from scam_mil.verifier.cascade import Stage2CascadeVerifier, Stage2Config
+    from scam_mil.verifier.fusion import Stage2FusionScorer
+    from scam_mil.verifier.rag_index import DualTemplateRAGIndex, SentenceTransformerEmbedder
+
+    splits = load_split_manifest(manifest)
+    cfg = Stage2Config(qdrant_path=str(qdrant_path))
+    predictor = load_predictor(checkpoint, backend=backend, device="auto" if backend == "pytorch" else "cpu")
+    embedder = SentenceTransformerEmbedder(model_name=cfg.embedder_model, device="cpu")
+    index = DualTemplateRAGIndex.load(embedder=embedder, qdrant_path=qdrant_path)
+    fusion = Stage2FusionScorer.load(fusion_path) if fusion_path.exists() else None
+    verifier = Stage2CascadeVerifier(predictor=predictor, rag_index=index, fusion=fusion, config=cfg)
+    thr = float(predictor.metadata.get("best_f1_threshold", 0.50))
+    report = run_cascade_ablation(
+        verifier=verifier,
+        test_records=[r.to_dialogue_record() for r in splits.test],
+        threshold_map={"default": thr},
+        output_dir=output_dir,
+    )
+    index.close()
+    console.print(f"[bold green]Cascade ablation saved to:[/bold green] {output_dir} (modes={list(report['modes'].keys())})")
 
 
 def _print_stream_event(ev: Any) -> None:
