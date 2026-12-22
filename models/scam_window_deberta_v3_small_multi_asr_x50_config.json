@@ -1,0 +1,32 @@
+{
+  "backbone": "microsoft/deberta-v3-small",
+  "pooling": "lse",
+  "window_size": 50,
+  "stride": 20,
+  "min_window_words": 10,
+  "max_token_length": 156,
+  "speaker_mode": "keep",
+  "best_epoch": 3,
+  "best_composite_score": 0.95988,
+  "best_f1_threshold": 0.9684,
+  "youden_threshold": 0.52,
+  "high_threshold": 0.9,
+  "low_threshold": 0.7263,
+  "per_corpus_thresholds": {
+    "bothbosu": 0.548,
+    "fraud_call": 0.9812,
+    "menaattia": 0.68
+  },
+  "consecutive_windows": 2,
+  "cooldown_windows": 2,
+  "training_regime": "multi_corpus",
+  "init_checkpoint": null,
+  "sources": [
+    "bothbosu",
+    "fraud_call",
+    "menaattia"
+  ],
+  "split_fingerprint": "c9010b00f379088b5454140f4f4c15da60cc48819968cc8a16d2255f78c3e6ea",
+  "hidden_size": 768,
+  "dropout": 0.1
+}
