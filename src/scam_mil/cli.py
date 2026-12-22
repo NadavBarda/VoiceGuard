@@ -6,7 +6,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Any, Literal
 
 import typer
 from rich.console import Console
@@ -56,9 +56,9 @@ def evaluate(
     output_dir: Path = typer.Option(Path("runs/eval"), "--output-dir", "-o", help="Directory for eval artifacts."),
     backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("pytorch", "--backend"),
     device: str = typer.Option("auto", "--device"),
-    window_size: Optional[int] = typer.Option(None, "--window-size", "-x", help="Override window size X (words)."),
-    stride: Optional[int] = typer.Option(None, "--stride", help="Override window stride (words)."),
-    threshold: Optional[float] = typer.Option(None, "--threshold", help="Override classification threshold."),
+    window_size: int | None = typer.Option(None, "--window-size", "-x", help="Override window size X (words)."),
+    stride: int | None = typer.Option(None, "--stride", help="Override window stride (words)."),
+    threshold: float | None = typer.Option(None, "--threshold", help="Override classification threshold."),
 ) -> None:
     """Run the 3-tier evaluation suite and generate `report.html`."""
     evaluate_checkpoint_full(
@@ -106,7 +106,7 @@ def sweep(
 @app.command("export-onnx")
 def export_onnx(
     checkpoint: Path = typer.Option(..., "--checkpoint", help="Path to standalone `best_window_model/`."),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output ONNX file path."),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output ONNX file path."),
     quantize_int8: bool = typer.Option(True, "--quantize-int8/--no-quantize-int8"),
     keep_fp32: bool = typer.Option(True, "--keep-fp32/--drop-fp32", help="Keep FP32 model.onnx alongside INT8."),
     opset: int = typer.Option(17, "--opset"),
@@ -225,15 +225,15 @@ def infer(
     backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("pytorch", "--backend"),
     device: str = typer.Option("auto", "--device"),
     mode: Literal["scan", "stream"] = typer.Option("scan", "--mode"),
-    file: Optional[Path] = typer.Option(None, "--file", "-f", help="Path to text transcript file."),
-    text: Optional[str] = typer.Option(None, "--text", "-t", help="Inline conversation text."),
-    sample_test_idx: Optional[int] = typer.Option(
+    file: Path | None = typer.Option(None, "--file", "-f", help="Path to text transcript file."),
+    text: str | None = typer.Option(None, "--text", "-t", help="Inline conversation text."),
+    sample_test_idx: int | None = typer.Option(
         None, "--sample-test-idx", help="Load dialogue #N from HF test split for quick demo."
     ),
-    window_size: Optional[int] = typer.Option(None, "--window-size", "-x"),
-    stride: Optional[int] = typer.Option(None, "--stride"),
-    high_threshold: Optional[float] = typer.Option(None, "--high-threshold"),
-    low_threshold: Optional[float] = typer.Option(None, "--low-threshold"),
+    window_size: int | None = typer.Option(None, "--window-size", "-x"),
+    stride: int | None = typer.Option(None, "--stride"),
+    high_threshold: float | None = typer.Option(None, "--high-threshold"),
+    low_threshold: float | None = typer.Option(None, "--low-threshold"),
     words_per_sec: float = typer.Option(0.0, "--words-per-sec", help="Simulate real-time streaming pace (0=instant)."),
 ) -> None:
     """Run full-transcript scan or live streaming scam-window detection."""
@@ -314,7 +314,7 @@ def infer(
 def eval_ood(
     checkpoint: Path = typer.Option(..., "--checkpoint", help="Path to standalone `best_window_model/`."),
     output_dir: Path = typer.Option(Path("results/ood_eval"), "--output-dir", "-o"),
-    manifest: Optional[Path] = typer.Option(None, "--manifest", help="Optional frozen split manifest JSON."),
+    manifest: Path | None = typer.Option(None, "--manifest", help="Optional frozen split manifest JSON."),
     backend: Literal["pytorch", "onnx", "onnx-int8"] = typer.Option("pytorch", "--backend"),
     device: str = typer.Option("auto", "--device"),
     include_tfidf: bool = typer.Option(True, "--tfidf/--no-tfidf", help="Also run Window TF-IDF OOD baseline."),
@@ -362,8 +362,8 @@ def eval_ood(
 @app.command("train-multi")
 def train_multi(
     config: Path = typer.Option(Path("configs/multi_corpus_x50.yaml"), "--config", "-c"),
-    manifest: Optional[Path] = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
-    init_checkpoint: Optional[Path] = typer.Option(None, "--init-checkpoint"),
+    manifest: Path | None = typer.Option(Path("results/corpus_splits_manifest.json"), "--manifest"),
+    init_checkpoint: Path | None = typer.Option(None, "--init-checkpoint"),
     set_override: list[str] = typer.Option([], "--set", "-s"),
 ) -> None:
     """Train a domain-balanced multi-corpus MIL detector on BothBosu + menaattia + Fraud_Call."""

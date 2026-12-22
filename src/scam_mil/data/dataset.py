@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Sequence
+from typing import TYPE_CHECKING, Any
 
 import torch
 from datasets import load_dataset
@@ -60,7 +61,8 @@ def load_scam_dialogue_splits(cfg: AppConfig) -> DatasetSplits:
     ]
 
     if cfg.data.deduplicate_train:
-        norm = lambda s: " ".join(s.lower().strip().split())
+        def norm(s: str) -> str:
+            return " ".join(s.lower().strip().split())
         test_norm_set = {norm(r.dialogue) for r in full_test}
         seen_train: set[str] = set()
         deduped_train: list[DialogueRecord] = []

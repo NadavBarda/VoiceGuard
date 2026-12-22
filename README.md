@@ -1,5 +1,8 @@
 # VoiceGuard — `scam-mil`: Local Multiple Instance Learning (MIL) Scam-Window Detector
 
+[![CI](https://github.com/NadavBarda/VoiceGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/NadavBarda/VoiceGuard/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/NadavBarda/VoiceGuard)](https://github.com/NadavBarda/VoiceGuard/releases/tag/v1.0.0)
+
 **Team:** Nadav Barda · Lihi Talyosef · Avishay Fridman
 
 End-to-end local **Multiple Instance Learning (MIL)** framework that trains a Hugging Face encoder (`microsoft/deberta-v3-small`, configurable) using only **conversation-level** scam/not-scam labels, then discards the pooling layer to score live sliding windows of configurable size **`X` words** (PyTorch CUDA or ONNX CPU). Phase 2 extends the midterm BothBosu-only detector into a **multi-corpus, ASR-robust, two-stage cascade**:
@@ -40,7 +43,7 @@ uv sync --extra viz              # + matplotlib / python-pptx for figures and de
 ## Quickstart — Midterm (Stage 1, BothBosu)
 
 ```bash
-# 1. Run unit & integration tests
+# 1. Run all 109 offline unit & integration tests
 uv run pytest -v
 
 # 2. Train MIL detector on RTX GPU (default: X=50 words, stride=20, DeBERTa-v3-small, bf16)
@@ -143,4 +146,30 @@ Each script reruns one phase and writes the verified summary JSON in `results/`:
 - **[Window-Size Comparison Matrix (`results/window_size_comparison.md`)](results/window_size_comparison.md)** — Side-by-side comparison across `X = 15..100`, also in CSV and JSON.
 - **[Engineering Process Log (`docs/PROCESS_AND_RESULTS.md`)](docs/PROCESS_AND_RESULTS.md)** — Full sub-task execution log and mid-training epoch tables.
 
-> **Pre-Trained Weights & Large Binary Artifacts**: Trained binary model weights (`*.safetensors`, `*.pt`, `*.onnx`, 164–540 MB), the Qdrant index (`runs/stage2_qdrant`), and robocall audio exceed GitHub's 100 MB git file limit and are excluded via `.gitignore`. Download the final Phase-2 weights directly from **[GitHub Release `v1.0.0`](https://github.com/NadavBarda/VoiceGuard/releases/tag/v1.0.0)** (`scam_window_deberta_v3_small_multi_asr_x50_int8.onnx`, `.safetensors`, and `stage2_fusion_model.json`), or rerun the training / `export-onnx` / `build-rag` commands above to regenerate them locally. Model config and Stage 2 fusion weights JSONs are tracked under `models/`.
+## Pre-Trained `v1.0.0` Release Weights & Tokenizer Provenance
+
+Trained binary weights (`*.safetensors`, `*.onnx`, 164–540 MB), the embedded Qdrant index (`runs/stage2_qdrant`), and downloaded robocall audio exceed GitHub's 100 MB file limit and are excluded via `.gitignore`.
+
+Download the final Phase-2 **multi-corpus, ASR-hardened** checkpoint directly from **[GitHub Release `v1.0.0`](https://github.com/NadavBarda/VoiceGuard/releases/tag/v1.0.0)**:
+- `scam_window_deberta_v3_small_multi_asr_x50_int8.onnx` (`163.7 MB`) — dynamic INT8 ONNX CPU window classifier (`18.9 ms` / 50-word window)
+- `scam_window_deberta_v3_small_multi_asr_x50.safetensors` (`269.5 MB`) — standalone `bf16` PyTorch/SafeTensors weights
+- `models/scam_window_deberta_v3_small_multi_asr_x50_config.json` & `models/stage2_fusion_model.json` — tracked directly in this repository
+
+**Tokenizer provenance:** All `v1.0.0` weights use the **unmodified `microsoft/deberta-v3-small` tokenizer** (no custom added tokens). Place the downloaded `.onnx` file alongside `window_config.json` and load directly:
+
+```python
+import json
+from pathlib import Path
+from transformers import AutoTokenizer
+from scam_mil.inference.predictor import OnnxWindowPredictor
+
+tokenizer = AutoTokenizer.from_pretrained("microsoft/deberta-v3-small")
+meta = json.loads(Path("models/scam_window_deberta_v3_small_multi_asr_x50_config.json").read_text())
+predictor = OnnxWindowPredictor(
+    "scam_window_deberta_v3_small_multi_asr_x50_int8.onnx",
+    tokenizer=tokenizer,
+    metadata=meta,
+    providers=["CPUExecutionProvider"],
+)
+probs = predictor.predict_proba(["caller: Your social security number has been suspended..."])
+```

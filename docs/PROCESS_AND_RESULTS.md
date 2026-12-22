@@ -104,3 +104,38 @@ win#16 [308-358] (benign) p=0.0037
 ### Key Takeaways
 - **Ultra-short windows (`X=15–25`)**: Dedicated `X=25` cuts FPs by 3.2–3.6× (`16→5` at `X=25`, `43→12` at `X=15`) and drops Benign-Control FPR to `0.27%`.
 - **Balanced-to-wide windows (`X=50–100`)**: The `X=50` checkpoint is the best universal model — evaluated at `X=80` it hits `1.0000` Bag F1 (`0 FP / 0 FN`), `0.9900` Needle WinAUC, `100%` Top-1 Hit, and `0.717` Top-1 IoU.
+
+---
+
+## Phase-2 Execution Log (Weeks 9–Final Roadmap)
+
+Following the midterm review (`midSemester.pptx`, Slide 14), Phase 2 was executed using an Architect–Worker orchestration workflow on RTX 3070 (`bf16`, `torch 2.11.0+cu128`, Python `3.12.16`): parallel feature/test development across isolated worktrees paired with a serialized single-GPU experiment queue.
+
+### Phase-2 Sub-Task Completion Summary
+
+| Phase / Sub-Task | Scope | Status | Verification / Key Result |
+| :--- | :--- | :--- | :--- |
+| **P0** | Python 3.12 CUDA Bootstrap + Clean Deduped `X=50` Baseline + 50w ONNX Audit + 4-Fold LOTO | ✅ Done | Best Epoch 7 (`5,172 MB` VRAM): `BothBosu` Test Bag F1 `1.0000`, Needle WinAUC `0.9741`, Ctrl FPR `0.0000`. True 50w (63-token) CPU ONNX INT8 latency **`19.26 ms` mean / `21.07 ms` p95** (`4.2×` vs PyTorch CPU `80.44 ms`); BF16↔INT8 parity `r=0.9900` (`3,351` windows). LOTO unseen ROC-AUC `0.994–1.000` (recall `100%/100%/100%/92.5%`). |
+| **W1-A** | Multi-Corpus Adapters (`BothBosu`, `menaattia`, `Fraud_Call`), Frozen Leak-Free Splits, Balanced Sampler & OOD Evaluator | ✅ Done | `corpora.py`, `multi_corpus.py`, `ood_eval.py`; `18/18` unit tests pass. Frozen splits: `train 8,014 / val 1,677 / test 1,805` (**0 overlaps** across all corpora). |
+| **W1-B** | Whisper STT (`wspr-ncsu/robocall` + `faster-whisper`), Extended Variable-WER ASR Noise & ASR Evaluator | ✅ Done | `audio/robocall_loader.py`, `audio/whisper_pipeline.py`, `evaluation/asr_eval.py`, extended `data/asr_noise.py`; `44/44` unit tests pass. |
+| **W1-C** | Stage 2 Lightweight Verifier (Embedded Qdrant + `BAAI/bge-small-en-v1.5` + `X=80` + Val Fusion) & Base-Rate Suite | ✅ Done | `verifier/rag_index.py`, `fusion.py`, `cascade.py`, `evaluation/base_rate.py`; `20/20` unit tests pass. Zero-Docker local Qdrant + strict `train`/`val` split guards. |
+| **Wk 9–10** | Zero-Shot OOD Benchmark (+ Window TF-IDF) → Domain-Balanced Multi-Corpus MIL Fine-Tuning | ✅ Done | Zero-shot `BothBosu`-only collapsed on `Fraud_Call` (`0.543` ROC-AUC / `0.255` F1) and miscalibrated on `menaattia` (`0.694` F1@src). Week 10 multi-corpus lifted `menaattia` to **`1.000` F1**, `fraud_call_raw` to **`0.958` F1**, `fraud_call_stitched` to **`0.955` F1** (`BothBosu` Bag F1 `1.000`, Top-1 Hit `99.3%`, WinAUC `0.932`). |
+| **Wk 11** | Real `wspr-ncsu/robocall` (`N=150`, 31 campaigns) Whisper STT + 0/10/20% WER Sweep + ASR-Aug Retraining | ✅ Done | CPU `faster-whisper base.en` 3s-chunk p95 `1,530.5 ms` + ONNX INT8 `18.9 ms` = **`1,549.4 ms`** (<3,000 ms real-time). OOD robocall recall `90.0%` @ `thr=0.500` (`78.0%` @ `thr=0.968`). ASR-aug lifted `menaattia` 20%-WER recall `0.880→0.917` (`0.0%` FPR) and cut `fraud_call` clean FPR `3.5×` (`0.96%→0.27%`). |
+| **Wk 12** | Train-Only Qdrant RAG (`1,500` scam + `2,000` benign, `0` leakage) + Val Fusion + 1%–50% Prevalence Ablation | ✅ Done | Escalating `4.2%–5.9%` of windows lifted recall at **zero extra FPR**: `bothbosu` `+8.1` pts (`0.888→0.969`), `multi_corpus_clean` `+2.3` pts (`0.928→0.951`, **`100%` Prec@1%**), `multi_corpus_wer20` `+2.8` pts (`0.827→0.855`, **`83.7%` Prec@1%** vs. midterm `~35%`), CPU `20.0 ms` p50 / `30.5 ms` p95. |
+| **Final** | Phase-2 Figures (`10–13`), Results Report Part II, 17-Slide Final Deck, CI Workflow & Release `v1.0.0` | ✅ Done | **`109/109` tests passing** (`27` midterm + `82` Phase-2), `ruff` clean, GitHub Actions CI active, PR #1 merged to `main`, trained `multi_corpus_asr_x50` ONNX INT8 (`163.7 MB`) + `.safetensors` (`269.5 MB`) + `stage2_fusion_model.json` published in GitHub Release `v1.0.0`. |
+
+### Phase-2 Engineering Fixes Logged
+
+1. **PyAV 19.1 / `faster-whisper 1.2.1` Audio Decode Incompatibility**: Direct `faster-whisper` `decode_audio` failed under `av==19.1.0` on Windows. Fixed in `src/scam_mil/audio/whisper_pipeline.py` by decoding `.wav` files via Python stdlib `wave` + NumPy resampling, reserving PyAV only as fallback for non-WAV formats.
+2. **Whisper Streaming Tail-Latency Spikes**: Default temperature fallback caused 3-second chunk p95 spikes up to `16 s` on silent/noisy telephony slices. Switching chunked streaming to greedy decoding (`beam_size=1, temperature=0.0`) reduced CPU p95 to `1,530.5 ms`.
+3. **`Fraud_Call_Detection` Delimiter & Noise Hygiene**: `main_dataset_fcd.txt` contained 189 space-separated (non-tab) rows, 393 degenerate `<5`-word rows, 350 exact duplicates, and 2 cross-label contradictions. Handled explicitly with full audit accounting in `results/week10_data_audit.json` (zero silent filtering).
+4. **Circular Import on Sub-Config Mounting**: Mounting `MultiCorpusConfig` in `src/scam_mil/config.py` triggered a circular import through `data/__init__.py` → `data/dataset.py`. Resolved cleanly by gating `AppConfig` inside `if TYPE_CHECKING:` in `src/scam_mil/data/dataset.py`.
+5. **Qdrant Client `1.21` API Compatibility**: `qdrant-client >= 1.12` removed `.search()`; `src/scam_mil/verifier/rag_index.py` uses `client.query_points(...)` in embedded local disk mode (zero Docker).
+
+### Phase-2 Training Run Summary (RTX 3070, `bf16`, `X = 50`, `stride = 20`)
+
+| Run | Config | Data Regime | Best Epoch | Val Macro PR-AUC | BothBosu Test Bag F1 | BothBosu Needle WinAUC | Artifact (`v1.0.0` / Local) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `baseline_x50_dedup` | `configs/baseline_x50_dedup.yaml` | Deduped `BothBosu` (`1,086` train) | 7 / 8 | `1.0000` | `1.0000` | `0.9741` | `runs/baseline_x50_dedup/best_window_model` |
+| `multi_corpus_x50` | `configs/multi_corpus_x50.yaml` | Balanced 3-corpus (`8,014` train, clean) | 5 / 6 | `0.9979` | `1.0000` | `0.9316` | `runs/multi_corpus_x50/best_window_model` |
+| **`multi_corpus_asr_x50`** | `configs/multi_corpus_asr_x50.yaml` | Balanced 3-corpus + 35% ASR noise (`5–20%` WER) | **3 / 6** | **`0.9957`** | **`1.0000`** | **`0.9339`** | **Published in GitHub Release [`v1.0.0`](https://github.com/NadavBarda/VoiceGuard/releases/tag/v1.0.0)** |

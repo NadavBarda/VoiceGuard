@@ -460,7 +460,7 @@ def run_robocall_whisper_eval(
 
     alert_secs: list[float] = []
     alert_words: list[int] = []
-    for row, pred, sample in zip(per_sample, preds, kept):
+    for row, pred, _sample in zip(per_sample, preds, kept):
         row["max_prob"] = round(float(pred.max_prob), 5)
         row["alerted"] = bool(pred.max_prob >= threshold)
         first = next(

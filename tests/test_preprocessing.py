@@ -2,7 +2,6 @@
 
 from scam_mil.data.preprocessing import format_dialogue, format_turns, parse_turns
 
-
 SAMPLE_DIALOGUE = (
     "caller: Hello, is this John? "
     "receiver: Yes, speaking. Who is calling? "

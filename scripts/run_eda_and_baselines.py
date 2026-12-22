@@ -7,15 +7,18 @@ needle-in-a-haystack test benchmark (`150 pos + 150 neg`, `seed=244`) as `scam_m
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import re
 import sys
 import time
+import types
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -23,7 +26,6 @@ import requests
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    accuracy_score,
     average_precision_score,
     confusion_matrix,
     f1_score,
@@ -32,9 +34,6 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 from sklearn.model_selection import train_test_split
-
-import importlib.util
-import types
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -266,7 +265,7 @@ def eval_window_scorer(
 
     # Also evaluate benign call #200 if present
     benign_200_max = None
-    for r, wins, w_probs, mp in test_scored:
+    for r, _wins, _w_probs, mp in test_scored:
         if r.idx == 200:
             benign_200_max = round(float(mp), 4)
             break
@@ -363,7 +362,8 @@ def main() -> None:
         }
 
     # Exact duplicate & cross-split overlap check
-    norm = lambda s: " ".join(s.lower().strip().split())
+    def norm(s: str) -> str:
+        return " ".join(s.lower().strip().split())
     train_texts_norm = [norm(r.dialogue) for r in full_train]
     test_texts_norm = [norm(r.dialogue) for r in full_test]
     exact_dups_train = len(train_texts_norm) - len(set(train_texts_norm))
