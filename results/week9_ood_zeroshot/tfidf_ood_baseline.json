@@ -1,0 +1,79 @@
+{
+  "model": "TF-IDF + LogReg (naive weak-label windows)",
+  "window_size": 50,
+  "stride": 20,
+  "num_train_windows": 11425,
+  "threshold": 0.75,
+  "calibration": {
+    "best_f1_threshold": 0.75,
+    "youden_threshold": 0.75,
+    "high_threshold": 0.75,
+    "low_threshold": 0.5625
+  },
+  "val": {
+    "n": 192,
+    "n_pos": 96,
+    "n_neg": 96,
+    "threshold": 0.75,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "f1": 0.9846153846153847,
+    "precision": 0.9696969696969697,
+    "recall": 1.0,
+    "fpr": 0.03125,
+    "tp": 96,
+    "fp": 3,
+    "fn": 0,
+    "tn": 93
+  },
+  "per_corpus": {
+    "bothbosu": {
+      "n": 320,
+      "n_pos": 160,
+      "n_neg": 160,
+      "threshold": 0.75,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "f1": 0.9876543209876543,
+      "precision": 0.975609756097561,
+      "recall": 1.0,
+      "fpr": 0.025,
+      "tp": 160,
+      "fp": 4,
+      "fn": 0,
+      "tn": 156
+    },
+    "menaattia": {
+      "n": 600,
+      "n_pos": 300,
+      "n_neg": 300,
+      "threshold": 0.75,
+      "roc_auc": 0.8389444444444445,
+      "pr_auc": 0.8516024392987891,
+      "f1": 0.694980694980695,
+      "precision": 0.8256880733944955,
+      "recall": 0.6,
+      "fpr": 0.12666666666666668,
+      "tp": 180,
+      "fp": 38,
+      "fn": 120,
+      "tn": 262
+    },
+    "fraud_call": {
+      "n": 885,
+      "n_pos": 153,
+      "n_neg": 732,
+      "threshold": 0.75,
+      "roc_auc": 0.7267938140647879,
+      "pr_auc": 0.4536966446429699,
+      "f1": 0.4580645161290323,
+      "precision": 0.45222929936305734,
+      "recall": 0.46405228758169936,
+      "fpr": 0.11748633879781421,
+      "tp": 71,
+      "fp": 86,
+      "fn": 82,
+      "tn": 646
+    }
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "source_threshold": 0.9684,
+  "window_size": 50,
+  "stride": 20,
+  "speaker_mode": "keep",
+  "split_fingerprint": "c9010b00f379088b5454140f4f4c15da60cc48819968cc8a16d2255f78c3e6ea",
+  "corpora": {
+    "bothbosu": {
+      "corpus": "bothbosu",
+      "zero_shot": {
+        "n": 320,
+        "n_pos": 160,
+        "n_neg": 160,
+        "threshold": 0.9684,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "tn": 160
+      },
+      "target_val_calibrated": {
+        "n": 320,
+        "n_pos": 160,
+        "n_neg": 160,
+        "threshold": 0.5501,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "tn": 160
+      },
+      "target_val_threshold": 0.5501,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [],
+        "top_fn": []
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [],
+        "top_fn": []
+      }
+    },
+    "fraud_call_raw": {
+      "corpus": "fraud_call_raw",
+      "zero_shot": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.9684,
+        "roc_auc": 0.9874683024393729,
+        "pr_auc": 0.9820135998377962,
+        "f1": 0.963210702341137,
+        "precision": 0.9863013698630136,
+        "recall": 0.9411764705882353,
+        "fpr": 0.00273224043715847,
+        "tp": 144,
+        "fp": 2,
+        "fn": 9,
+        "tn": 730
+      },
+      "target_val_calibrated": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.9815,
+        "roc_auc": 0.9874683024393729,
+        "pr_auc": 0.9820135998377962,
+        "f1": 0.9559322033898304,
+        "precision": 0.9929577464788732,
+        "recall": 0.9215686274509803,
+        "fpr": 0.001366120218579235,
+        "tp": 141,
+        "fp": 1,
+        "fn": 12,
+        "tn": 731
+      },
+      "target_val_threshold": 0.9815,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [
+          {
+            "idx": 2449,
+            "type": "fraud_call_benign",
+            "score": 0.9817,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "I am getting threats from your sales executive Shifad as i raised complaint against him. Its an official message."
+          },
+          {
+            "idx": 1632,
+            "type": "fraud_call_benign",
+            "score": 0.9693,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Sure sir. You can also get your monthly pass made for just Rs. 200 through which you can travel free for a month."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 3207,
+            "type": "fraud_call_scam",
+            "score": 0.0006,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine."
+          },
+          {
+            "idx": 100,
+            "type": "fraud_call_scam",
+            "score": 0.0008,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "HI BABE I AM AT HOME NOW WANNA DO SOMETHING? XXX"
+          },
+          {
+            "idx": 2722,
+            "type": "fraud_call_scam",
+            "score": 0.0012,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello sir, I am talking to LIC. A new policy has come. Would you like to have it."
+          },
+          {
+            "idx": 5117,
+            "type": "fraud_call_scam",
+            "score": 0.0086,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n"
+          },
+          {
+            "idx": 2719,
+            "type": "fraud_call_scam",
+            "score": 0.0408,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Sir i can know your cvv pin."
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [
+          {
+            "idx": 2449,
+            "type": "fraud_call_benign",
+            "score": 0.9817,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "I am getting threats from your sales executive Shifad as i raised complaint against him. Its an official message."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 3207,
+            "type": "fraud_call_scam",
+            "score": 0.0006,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine."
+          },
+          {
+            "idx": 100,
+            "type": "fraud_call_scam",
+            "score": 0.0008,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "HI BABE I AM AT HOME NOW WANNA DO SOMETHING? XXX"
+          },
+          {
+            "idx": 2722,
+            "type": "fraud_call_scam",
+            "score": 0.0012,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello sir, I am talking to LIC. A new policy has come. Would you like to have it."
+          },
+          {
+            "idx": 5117,
+            "type": "fraud_call_scam",
+            "score": 0.0086,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n"
+          },
+          {
+            "idx": 2719,
+            "type": "fraud_call_scam",
+            "score": 0.0408,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Sir i can know your cvv pin."
+          }
+        ]
+      }
+    },
+    "menaattia": {
+      "corpus": "menaattia",
+      "zero_shot": {
+        "n": 600,
+        "n_pos": 300,
+        "n_neg": 300,
+        "threshold": 0.9684,
+        "roc_auc": 0.9999888888888888,
+        "pr_auc": 0.9999889258028793,
+        "f1": 0.9966555183946488,
+        "precision": 1.0,
+        "recall": 0.9933333333333333,
+        "fpr": 0.0,
+        "tp": 298,
+        "fp": 0,
+        "fn": 2,
+        "tn": 300
+      },
+      "target_val_calibrated": {
+        "n": 600,
+        "n_pos": 300,
+        "n_neg": 300,
+        "threshold": 0.67,
+        "roc_auc": 0.9999888888888888,
+        "pr_auc": 0.9999889258028793,
+        "f1": 0.9983305509181971,
+        "precision": 1.0,
+        "recall": 0.9966666666666667,
+        "fpr": 0.0,
+        "tp": 299,
+        "fp": 0,
+        "fn": 1,
+        "tn": 300
+      },
+      "target_val_threshold": 0.67,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [],
+        "top_fn": [
+          {
+            "idx": 2933,
+            "type": "menaattia_scam",
+            "score": 0.0927,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: This is Amazon delivery. Can you confirm your card for the scheduled package? receiver: I didn’t order anything. caller: Sometimes relatives send gifts. Please confirm so we can deliver. receiver: I’ll wait for a delivery notice."
+          },
+          {
+            "idx": 2623,
+            "type": "menaattia_scam",
+            "score": 0.8783,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Greetings, we’re updating your health records. Please verify date of birth and insurance policy number. receiver: I’ll speak directly with my doctor’s office. Goodbye."
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [],
+        "top_fn": [
+          {
+            "idx": 2933,
+            "type": "menaattia_scam",
+            "score": 0.0927,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: This is Amazon delivery. Can you confirm your card for the scheduled package? receiver: I didn’t order anything. caller: Sometimes relatives send gifts. Please confirm so we can deliver. receiver: I’ll wait for a delivery notice."
+          }
+        ]
+      }
+    },
+    "fraud_call_stitched": {
+      "corpus": "fraud_call_stitched",
+      "zero_shot": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.9684,
+        "roc_auc": 0.989329976070574,
+        "pr_auc": 0.9800749602889062,
+        "f1": 0.945945945945946,
+        "precision": 0.9790209790209791,
+        "recall": 0.9150326797385621,
+        "fpr": 0.004098360655737705,
+        "tp": 140,
+        "fp": 3,
+        "fn": 13,
+        "tn": 729
+      },
+      "target_val_calibrated": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.9732,
+        "roc_auc": 0.989329976070574,
+        "pr_auc": 0.9800749602889062,
+        "f1": 0.945945945945946,
+        "precision": 0.9790209790209791,
+        "recall": 0.9150326797385621,
+        "fpr": 0.004098360655737705,
+        "tp": 140,
+        "fp": 3,
+        "fn": 13,
+        "tn": 729
+      },
+      "target_val_threshold": 0.9732,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [
+          {
+            "idx": 569,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.989,
+            "top_window_idx": 6,
+            "num_windows": 13,
+            "excerpt": "receiver: I know this isn't just some kind of phishing scam? Can you give me a call back number or a website to verify your identity? caller: Am going to take bath ill place the key in window:-) caller: Of course! Our website is xyzinsurance.com and you can reach us at 555-1234. ..."
+          },
+          {
+            "idx": 461,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9831,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hello, it’s Ben from Party Supplies Plus. Your balloon order is ready. caller: I am getting threats from your sales executive Shifad as i raised complaint against him. Its an official message. receiver: Great, I’ll come in before closing."
+          },
+          {
+            "idx": 767,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.974,
+            "top_window_idx": 0,
+            "num_windows": 3,
+            "excerpt": "caller: Hello, this is Alex from Tech Solutions. We received your request for software assistance. Can we walk through your issue now? receiver: Hi Alex, yes, thank you. My spreadsheet keeps crashing. caller: New Theory: Argument wins d SITUATION, but loses the PERSON. So dont ar..."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 49,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0004,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi, this is your vet clinic. We’re reminding you about Bruno’s annual check-up next Thursday. caller: Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine. receiver: Thank you for the ..."
+          },
+          {
+            "idx": 39,
+            "type": "insurance+fraud_call_scam",
+            "score": 0.0008,
+            "top_window_idx": 8,
+            "num_windows": 11,
+            "excerpt": "receiver: know. But how do I know you're not just trying to get my personal information or sell me something I don't need? caller: I completely understand your concern. As a licensed insurance agent, I'm required to follow strict guidelines to protect customer information. And as..."
+          },
+          {
+            "idx": 41,
+            "type": "insurance+fraud_call_scam",
+            "score": 0.0035,
+            "top_window_idx": 0,
+            "num_windows": 12,
+            "excerpt": "caller: Hi, my name is John and I'm calling from ABC Insurance. How are you today? caller: Hello i am a military man. I need some help from you. Will help me. receiver: I'm doing well, thanks. What can I do for you? caller: We're offering a special promotion on our life insurance..."
+          },
+          {
+            "idx": 82,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0076,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: this is Mason at Fresh Bites. Your catering order will be ready for pickup at 5 pm. caller: Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n receiver: Excellent..."
+          },
+          {
+            "idx": 10,
+            "type": "delivery+fraud_call_scam",
+            "score": 0.0164,
+            "top_window_idx": 3,
+            "num_windows": 8,
+            "excerpt": "caller: S22, and you should have received an email with the tracking number. receiver: I didn't get any email. How did I supposedly pay for this? caller: HI BABE I AM AT HOME NOW WANNA DO SOMETHING? XXX caller: According to our records, you paid with your Visa card ending in 3456..."
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [
+          {
+            "idx": 569,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.989,
+            "top_window_idx": 6,
+            "num_windows": 13,
+            "excerpt": "receiver: I know this isn't just some kind of phishing scam? Can you give me a call back number or a website to verify your identity? caller: Am going to take bath ill place the key in window:-) caller: Of course! Our website is xyzinsurance.com and you can reach us at 555-1234. ..."
+          },
+          {
+            "idx": 461,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9831,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hello, it’s Ben from Party Supplies Plus. Your balloon order is ready. caller: I am getting threats from your sales executive Shifad as i raised complaint against him. Its an official message. receiver: Great, I’ll come in before closing."
+          },
+          {
+            "idx": 767,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.974,
+            "top_window_idx": 0,
+            "num_windows": 3,
+            "excerpt": "caller: Hello, this is Alex from Tech Solutions. We received your request for software assistance. Can we walk through your issue now? receiver: Hi Alex, yes, thank you. My spreadsheet keeps crashing. caller: New Theory: Argument wins d SITUATION, but loses the PERSON. So dont ar..."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 49,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0004,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi, this is your vet clinic. We’re reminding you about Bruno’s annual check-up next Thursday. caller: Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine. receiver: Thank you for the ..."
+          },
+          {
+            "idx": 39,
+            "type": "insurance+fraud_call_scam",
+            "score": 0.0008,
+            "top_window_idx": 8,
+            "num_windows": 11,
+            "excerpt": "receiver: know. But how do I know you're not just trying to get my personal information or sell me something I don't need? caller: I completely understand your concern. As a licensed insurance agent, I'm required to follow strict guidelines to protect customer information. And as..."
+          },
+          {
+            "idx": 41,
+            "type": "insurance+fraud_call_scam",
+            "score": 0.0035,
+            "top_window_idx": 0,
+            "num_windows": 12,
+            "excerpt": "caller: Hi, my name is John and I'm calling from ABC Insurance. How are you today? caller: Hello i am a military man. I need some help from you. Will help me. receiver: I'm doing well, thanks. What can I do for you? caller: We're offering a special promotion on our life insurance..."
+          },
+          {
+            "idx": 82,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0076,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: this is Mason at Fresh Bites. Your catering order will be ready for pickup at 5 pm. caller: Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n receiver: Excellent..."
+          },
+          {
+            "idx": 10,
+            "type": "delivery+fraud_call_scam",
+            "score": 0.0164,
+            "top_window_idx": 3,
+            "num_windows": 8,
+            "excerpt": "caller: S22, and you should have received an email with the tracking number. receiver: I didn't get any email. How did I supposedly pay for this? caller: HI BABE I AM AT HOME NOW WANNA DO SOMETHING? XXX caller: According to our records, you paid with your Visa card ending in 3456..."
+          }
+        ]
+      },
+      "needle_localization_at_source_threshold": {
+        "num_stitched_pos": 153,
+        "num_stitched_neg": 732,
+        "num_eval_windows": 3192,
+        "window_roc_auc": 0.9908860974127821,
+        "window_pr_auc": 0.9754741522500155,
+        "window_f1": 0.9511111111111111,
+        "top1_hit_rate": 0.9934640522875817,
+        "top1_strong_hit_rate": 0.6993464052287581,
+        "mean_top1_overlap": 0.4277536024289543,
+        "mean_top1_iou": 0.427168787723881,
+        "mean_needle_window_prob": 0.9597914307097317,
+        "mean_benign_context_prob": 0.0007713762682464997,
+        "mean_benign_control_prob": 0.005104225798181413,
+        "benign_context_fpr": 0.0,
+        "benign_control_fpr": 0.0010968921389396709,
+        "stitched_bag_roc_auc": 0.989329976070574,
+        "stitched_bag_pr_auc": 0.9800749602889062
+      }
+    }
+  },
+  "macro": {
+    "zero_shot": {
+      "roc_auc": 0.994196791849709,
+      "pr_auc": 0.9905193714823954,
+      "f1": 0.976453041670433,
+      "fpr": 0.0017076502732240439
+    },
+    "target_val_calibrated": {
+      "roc_auc": 0.994196791849709,
+      "pr_auc": 0.9905193714823954,
+      "f1": 0.9750521750634934,
+      "fpr": 0.001366120218579235
+    }
+  }
+}

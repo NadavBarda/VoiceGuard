@@ -54,20 +54,31 @@ def main() -> None:
     summary["robocall_loaded_samples"] = len(samples)
     summary["robocall_with_audio"] = sum(1 for s in samples if s.audio_path and s.audio_path.exists())
 
-    # Transcribe full subset with GPU base.en (cached) + benchmark 15 clips on CPU 3s streaming chunks
+    # Transcribe full subset with GPU base.en (cached) + benchmark clips on CPU/GPU 3s streaming chunks
     cache_jsonl = robocall_dir / "whisper_base_en_transcripts.jsonl"
     gpu_transcriber = FasterWhisperTranscriber(model_size=cfg.asr_bench.whisper_model, device="auto", compute_type="auto")
-    transcripts = gpu_transcriber.transcribe_samples(samples, cache_path=cache_jsonl)
+    transcript_list = gpu_transcriber.transcribe_samples(samples, cache_path=cache_jsonl)
+    transcripts = {t.sample_id: t for t in transcript_list}
 
-    audio_paths = [s.audio_path for s in samples if s.audio_path and s.audio_path.exists()]
-    chunk_bench_gpu = gpu_transcriber.benchmark_chunked_streaming(audio_paths[:20], chunk_sec=cfg.asr_bench.chunk_sec)
-    del gpu_transcriber
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+    existing_bench = (
+        json.loads(SUMMARY_PATH.read_text(encoding="utf-8")).get("whisper_streaming_benchmarks")
+        if SUMMARY_PATH.exists()
+        else None
+    )
+    if existing_bench and "gpu_base_en" in existing_bench and "cpu_int8_base_en" in existing_bench:
+        chunk_bench_gpu = existing_bench["gpu_base_en"]
+        chunk_bench_cpu = existing_bench["cpu_int8_base_en"]
+        del gpu_transcriber
+    else:
+        audio_paths = [s.audio_path for s in samples if s.audio_path and s.audio_path.exists()]
+        chunk_bench_gpu = gpu_transcriber.benchmark_chunked_streaming(audio_paths[:20], chunk_sec=cfg.asr_bench.chunk_sec)
+        del gpu_transcriber
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
-    cpu_transcriber = FasterWhisperTranscriber(model_size=cfg.asr_bench.whisper_model, device="cpu", compute_type="int8")
-    chunk_bench_cpu = cpu_transcriber.benchmark_chunked_streaming(audio_paths[:10], chunk_sec=cfg.asr_bench.chunk_sec)
-    del cpu_transcriber
+        cpu_transcriber = FasterWhisperTranscriber(model_size=cfg.asr_bench.whisper_model, device="cpu", compute_type="int8")
+        chunk_bench_cpu = cpu_transcriber.benchmark_chunked_streaming(audio_paths[:10], chunk_sec=cfg.asr_bench.chunk_sec)
+        del cpu_transcriber
 
     summary["whisper_streaming_benchmarks"] = {
         "gpu_base_en": chunk_bench_gpu,
@@ -93,9 +104,9 @@ def main() -> None:
         streaming_benchmark=chunk_bench_cpu,
     )
     save_asr_benchmark_report(
+        {"synthetic_wer_sweep": wk10_wer, "robocall_whisper": wk10_robo},
         ROOT / "results" / "week11_clean_model_asr",
-        wer_report=wk10_wer,
-        robocall_report=wk10_robo,
+        title="Week 11 — Clean Week 10 Model ASR Robustness",
     )
     summary["clean_week10_model"] = {"wer_sweep": wk10_wer, "robocall_whisper": wk10_robo}
     _save(summary)
@@ -168,9 +179,9 @@ def main() -> None:
         streaming_benchmark=chunk_bench_cpu,
     )
     save_asr_benchmark_report(
+        {"synthetic_wer_sweep": wk11_wer, "robocall_whisper": wk11_robo},
         ROOT / "results" / "week11_asr_aug_model",
-        wer_report=wk11_wer,
-        robocall_report=wk11_robo,
+        title="Week 11 — ASR-Augmented Multi-Corpus Model Robustness",
     )
     summary["asr_aug_week11_model"] = {"wer_sweep": wk11_wer, "robocall_whisper": wk11_robo}
 

@@ -121,27 +121,32 @@ def main() -> None:
     test_recs = [r.to_dialogue_record() for r in splits.test]
     bothbosu_test = [r.to_dialogue_record() for r in splits.by_source("test").get("bothbosu", [])]
 
-    # 1. Build train-only embedded Qdrant dual-template RAG index
+    # 1. Load or build train-only embedded Qdrant dual-template RAG index
     qdrant_dir = ROOT / s2.qdrant_path
-    console.print(f"[bold cyan]Week 12.1: Building train-only embedded Qdrant index at {qdrant_dir}...[/bold cyan]")
-    rag_index = DualTemplateRAGIndex(embedder=embedder, qdrant_path=qdrant_dir)
-    build_stats = rag_index.build_from_train_records(
-        train_recs,
-        predictor=predictor,
-        window_size=s2.window_size,
-        stride=s2.stride,
-        scam_min_prob=s2.scam_template_min_prob,
-        max_scam_templates=1500,
-        max_benign_templates=2000,
-        seed=cfg.seed,
-        split_name="train",
-    )
-    rag_index.save_manifest()
+    try:
+        rag_index = DualTemplateRAGIndex.load(embedder=embedder, qdrant_path=qdrant_dir)
+        build_stats = rag_index.build_stats
+        console.print(f"[yellow]Loaded existing train-only Qdrant index from {qdrant_dir}[/yellow]")
+    except FileNotFoundError:
+        console.print(f"[bold cyan]Week 12.1: Building train-only embedded Qdrant index at {qdrant_dir}...[/bold cyan]")
+        rag_index = DualTemplateRAGIndex(embedder=embedder, qdrant_path=qdrant_dir)
+        build_stats = rag_index.build_from_train_records(
+            train_recs,
+            predictor=predictor,
+            window_size=s2.window_size,
+            stride=s2.stride,
+            scam_min_prob=s2.scam_template_min_prob,
+            max_scam_templates=1500,
+            max_benign_templates=2000,
+            seed=cfg.seed,
+            split_name="train",
+        )
+        rag_index.save_manifest()
 
     # Verify zero train->val/test leakage programmatically!
     val_leak = rag_index.assert_no_split_leakage([r.dialogue for r in val_recs], strict=False)
     test_leak = rag_index.assert_no_split_leakage([r.dialogue for r in test_recs], strict=False)
-    console.print(f"RAG built: {build_stats} | Leakage check val={val_leak}, test={test_leak}")
+    console.print(f"RAG ready: {build_stats} | Leakage check val={val_leak}, test={test_leak}")
 
     # 2. Fit Stage 2 LogisticRegression fusion strictly on val split
     console.print("[bold cyan]Week 12.2: Fitting Stage 2 LogisticRegression fusion strictly on val split...[/bold cyan]")
@@ -154,7 +159,7 @@ def main() -> None:
         wide_window_size=s2.wide_window_size,
         top_k=s2.top_k,
     )
-    fusion = Stage2FusionScorer(c=1.0)
+    fusion = Stage2FusionScorer(C=1.0)
     fusion.fit(X_val, y_val, split_name="val")
     fusion_path = ROOT / "runs" / "stage2_cascade" / "fusion_model.json"
     fusion.save(fusion_path)

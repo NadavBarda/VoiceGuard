@@ -1,0 +1,96 @@
+{
+  "config": {
+    "sources": [
+      "bothbosu",
+      "menaattia",
+      "fraud_call"
+    ],
+    "host_sources": [
+      "bothbosu",
+      "menaattia"
+    ],
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "bothbosu_val_ratio": 0.15,
+    "min_spoken_words": 5,
+    "deduplicate": true,
+    "remove_label_conflicts": true,
+    "short_call_word_threshold": 50,
+    "short_call_stitch_prob": 0.4,
+    "benign_control_prob": 0.35,
+    "balance_domains": true,
+    "asr_noise_prob": 0.0,
+    "asr_wer_min": 0.05,
+    "asr_wer_max": 0.2,
+    "epochs": 6,
+    "seed": 42,
+    "val_needle_pos": 100,
+    "val_needle_neg": 100,
+    "samples_per_epoch": 2400
+  },
+  "per_source": {
+    "bothbosu": {
+      "raw": 1280,
+      "dropped_short": 0,
+      "dropped_conflict": 0,
+      "dropped_dup": 2,
+      "dropped_dup_intra": 1,
+      "dropped_dup_cross": 0,
+      "dropped_test_leak": 1,
+      "kept": 1278,
+      "train": 1086,
+      "val": 192,
+      "test": 320,
+      "train_pos": 543,
+      "val_pos": 96,
+      "test_pos": 160
+    },
+    "menaattia": {
+      "raw": 4000,
+      "dropped_short": 0,
+      "dropped_conflict": 0,
+      "dropped_dup": 0,
+      "dropped_dup_intra": 0,
+      "dropped_dup_cross": 0,
+      "dropped_test_leak": 0,
+      "kept": 4000,
+      "train": 2800,
+      "val": 600,
+      "test": 600,
+      "train_pos": 1400,
+      "val_pos": 300,
+      "test_pos": 300
+    },
+    "fraud_call": {
+      "raw": 6643,
+      "dropped_short": 393,
+      "dropped_conflict": 2,
+      "dropped_dup": 350,
+      "dropped_dup_intra": 350,
+      "dropped_dup_cross": 0,
+      "dropped_test_leak": 0,
+      "kept": 5898,
+      "train": 4128,
+      "val": 885,
+      "test": 885,
+      "train_pos": 712,
+      "val_pos": 153,
+      "test_pos": 153
+    }
+  },
+  "num_conflict_keys": 1,
+  "frozen_test_conflict_keys": 0,
+  "frozen_bothbosu_test": 320,
+  "totals": {
+    "train": 8014,
+    "val": 1677,
+    "test": 1805
+  },
+  "disjointness": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "fingerprint": "c9010b00f379088b5454140f4f4c15da60cc48819968cc8a16d2255f78c3e6ea"
+}

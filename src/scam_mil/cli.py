@@ -420,7 +420,10 @@ def bench_asr(
     samples = load_robocall_dataset(max_samples=robocall_max, download_audio=True)
     transcriber = FasterWhisperTranscriber(model_size=whisper_model)
     robo_report = run_robocall_whisper_eval(predictor, samples, transcriber=transcriber, threshold=thr)
-    save_asr_benchmark_report(output_dir, wer_report=wer_report, robocall_report=robo_report)
+    save_asr_benchmark_report(
+        {"synthetic_wer_sweep": wer_report, "robocall_whisper": robo_report},
+        output_dir,
+    )
     console.print(f"[bold green]ASR benchmark saved to:[/bold green] {output_dir}")
 
 

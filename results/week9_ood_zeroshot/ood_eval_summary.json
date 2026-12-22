@@ -1,0 +1,682 @@
+{
+  "source_threshold": 0.5215,
+  "window_size": 50,
+  "stride": 20,
+  "speaker_mode": "keep",
+  "split_fingerprint": "c9010b00f379088b5454140f4f4c15da60cc48819968cc8a16d2255f78c3e6ea",
+  "corpora": {
+    "bothbosu": {
+      "corpus": "bothbosu",
+      "zero_shot": {
+        "n": 320,
+        "n_pos": 160,
+        "n_neg": 160,
+        "threshold": 0.5215,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9999999999999999,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "tn": 160
+      },
+      "target_val_calibrated": {
+        "n": 320,
+        "n_pos": 160,
+        "n_neg": 160,
+        "threshold": 0.507,
+        "roc_auc": 1.0,
+        "pr_auc": 0.9999999999999999,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "tn": 160
+      },
+      "target_val_threshold": 0.507,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [],
+        "top_fn": []
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [],
+        "top_fn": []
+      }
+    },
+    "fraud_call_raw": {
+      "corpus": "fraud_call_raw",
+      "zero_shot": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.5215,
+        "roc_auc": 0.5433944069431051,
+        "pr_auc": 0.2890932958403931,
+        "f1": 0.25482625482625487,
+        "precision": 0.3113207547169811,
+        "recall": 0.21568627450980393,
+        "fpr": 0.09972677595628415,
+        "tp": 33,
+        "fp": 73,
+        "fn": 120,
+        "tn": 659
+      },
+      "target_val_calibrated": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.0307,
+        "roc_auc": 0.5433944069431051,
+        "pr_auc": 0.2890932958403931,
+        "f1": 0.27192982456140347,
+        "precision": 0.20462046204620463,
+        "recall": 0.40522875816993464,
+        "fpr": 0.3292349726775956,
+        "tp": 62,
+        "fp": 241,
+        "fn": 91,
+        "tn": 491
+      },
+      "target_val_threshold": 0.0307,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [
+          {
+            "idx": 717,
+            "type": "fraud_call_benign",
+            "score": 0.9976,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hmmm ... I thought we said 2 hours slave, not 3 ... You are late ... How should I punish you ?"
+          },
+          {
+            "idx": 2408,
+            "type": "fraud_call_benign",
+            "score": 0.9976,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Usually the body takes care of it buy making sure it doesnt progress. Can we pls continue this talk on saturday."
+          },
+          {
+            "idx": 1821,
+            "type": "fraud_call_benign",
+            "score": 0.9961,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Sounds gd... Haha... Can... Wah, u yan jiu so fast liao..."
+          },
+          {
+            "idx": 2030,
+            "type": "fraud_call_benign",
+            "score": 0.9955,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Aiyo a bit pai seh ü noe... Scared he dun rem who i am then die... Hee... But he become better lookin oredi leh..."
+          },
+          {
+            "idx": 1046,
+            "type": "fraud_call_benign",
+            "score": 0.9946,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "I'm not driving... Raining! Then i'll get caught at e mrt station lor."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 2722,
+            "type": "fraud_call_scam",
+            "score": 0.0022,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello sir, I am talking to LIC. A new policy has come. Would you like to have it."
+          },
+          {
+            "idx": 791,
+            "type": "fraud_call_scam",
+            "score": 0.0027,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap."
+          },
+          {
+            "idx": 5044,
+            "type": "fraud_call_scam",
+            "score": 0.0035,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text"
+          },
+          {
+            "idx": 75,
+            "type": "fraud_call_scam",
+            "score": 0.0037,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "hello, i am from indian army. by mistakely i have given your mobile number in amozon during online shopping, that why you have got an otp, please tell me that otp."
+          },
+          {
+            "idx": 3447,
+            "type": "fraud_call_scam",
+            "score": 0.0039,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hi babe its Jordan, how r u? Im home from abroad and lonely, text me back if u wanna chat xxSP visionsms.com Text stop to stopCost 150p 08712400603"
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [
+          {
+            "idx": 717,
+            "type": "fraud_call_benign",
+            "score": 0.9976,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hmmm ... I thought we said 2 hours slave, not 3 ... You are late ... How should I punish you ?"
+          },
+          {
+            "idx": 2408,
+            "type": "fraud_call_benign",
+            "score": 0.9976,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Usually the body takes care of it buy making sure it doesnt progress. Can we pls continue this talk on saturday."
+          },
+          {
+            "idx": 1821,
+            "type": "fraud_call_benign",
+            "score": 0.9961,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Sounds gd... Haha... Can... Wah, u yan jiu so fast liao..."
+          },
+          {
+            "idx": 2030,
+            "type": "fraud_call_benign",
+            "score": 0.9955,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Aiyo a bit pai seh ü noe... Scared he dun rem who i am then die... Hee... But he become better lookin oredi leh..."
+          },
+          {
+            "idx": 1046,
+            "type": "fraud_call_benign",
+            "score": 0.9946,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "I'm not driving... Raining! Then i'll get caught at e mrt station lor."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 2722,
+            "type": "fraud_call_scam",
+            "score": 0.0022,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello sir, I am talking to LIC. A new policy has come. Would you like to have it."
+          },
+          {
+            "idx": 791,
+            "type": "fraud_call_scam",
+            "score": 0.0027,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap."
+          },
+          {
+            "idx": 5044,
+            "type": "fraud_call_scam",
+            "score": 0.0035,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text"
+          },
+          {
+            "idx": 75,
+            "type": "fraud_call_scam",
+            "score": 0.0037,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "hello, i am from indian army. by mistakely i have given your mobile number in amozon during online shopping, that why you have got an otp, please tell me that otp."
+          },
+          {
+            "idx": 3447,
+            "type": "fraud_call_scam",
+            "score": 0.0039,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "Hi babe its Jordan, how r u? Im home from abroad and lonely, text me back if u wanna chat xxSP visionsms.com Text stop to stopCost 150p 08712400603"
+          }
+        ]
+      }
+    },
+    "menaattia": {
+      "corpus": "menaattia",
+      "zero_shot": {
+        "n": 600,
+        "n_pos": 300,
+        "n_neg": 300,
+        "threshold": 0.5215,
+        "roc_auc": 0.9893055555555557,
+        "pr_auc": 0.9885249639823712,
+        "f1": 0.6941431670281997,
+        "precision": 0.9937888198757764,
+        "recall": 0.5333333333333333,
+        "fpr": 0.0033333333333333335,
+        "tp": 160,
+        "fp": 1,
+        "fn": 140,
+        "tn": 299
+      },
+      "target_val_calibrated": {
+        "n": 600,
+        "n_pos": 300,
+        "n_neg": 300,
+        "threshold": 0.0041,
+        "roc_auc": 0.9893055555555557,
+        "pr_auc": 0.9885249639823712,
+        "f1": 0.9515859766277128,
+        "precision": 0.9531772575250836,
+        "recall": 0.95,
+        "fpr": 0.04666666666666667,
+        "tp": 285,
+        "fp": 14,
+        "fn": 15,
+        "tn": 286
+      },
+      "target_val_threshold": 0.0041,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [
+          {
+            "idx": 3215,
+            "type": "menaattia_benign",
+            "score": 0.9846,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi, Davis from the IT department. We’ll need to briefly restart your workstation for a software update this afternoon. receiver: Understood. Let me know when I need to save my work. caller: I’ll ping you first before we start. receiver: Thanks, Davis."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 3790,
+            "type": "menaattia_scam",
+            "score": 0.0021,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Dear customer, your insurance policy is expiring. Renew now by providing your banking info. receiver: Which insurance company is this? caller: The one you’re registered with; we handle various providers. receiver: I’ll call my insurer directly."
+          },
+          {
+            "idx": 1552,
+            "type": "menaattia_scam",
+            "score": 0.0028,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Your mortgage lender is offering a rate reduction. Provide your loan info and SSN to qualify. receiver: I didn’t see any notice about this. caller: Only select customers are offered this over the phone. Act now for the best rates."
+          },
+          {
+            "idx": 778,
+            "type": "menaattia_scam",
+            "score": 0.0029,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: We are here to help secure your credit profile. Provide details to avoid score drops. receiver: I usually go through my bank for that. caller: This service is special. receiver: Not interested."
+          },
+          {
+            "idx": 2933,
+            "type": "menaattia_scam",
+            "score": 0.0032,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: This is Amazon delivery. Can you confirm your card for the scheduled package? receiver: I didn’t order anything. caller: Sometimes relatives send gifts. Please confirm so we can deliver. receiver: I’ll wait for a delivery notice."
+          },
+          {
+            "idx": 2198,
+            "type": "menaattia_scam",
+            "score": 0.0033,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: You've been selected for a free investment seminar. receiver: Interesting, where is it? caller: Reserve your seat by paying $50 now."
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [
+          {
+            "idx": 3215,
+            "type": "menaattia_benign",
+            "score": 0.9846,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi, Davis from the IT department. We’ll need to briefly restart your workstation for a software update this afternoon. receiver: Understood. Let me know when I need to save my work. caller: I’ll ping you first before we start. receiver: Thanks, Davis."
+          },
+          {
+            "idx": 1263,
+            "type": "menaattia_benign",
+            "score": 0.0219,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi Mr. Brown, this is Kayla from Allstate Insurance. I have a few follow-up questions regarding your recent claim. receiver: Of course, Kayla. What do you need from me? caller: Can you please email the repair invoice by the end of the day? receiver: Yes, I’ll take care of..."
+          },
+          {
+            "idx": 1375,
+            "type": "menaattia_benign",
+            "score": 0.0216,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: Alex from Tech Solutions. We received your request for software assistance. Can we walk through your issue now? receiver: Hi Alex, yes, thank you. My spreadsheet keeps crashing. caller: Can you tell me what version of Excel you’re using? receiver: It’s Office 2019. caller..."
+          },
+          {
+            "idx": 1836,
+            "type": "menaattia_benign",
+            "score": 0.0086,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hello, this is David from City Water Department. We’re conducting routine maintenance in your area next week. receiver: Will water be shut off for a long time? caller: Only for about two hours, likely Tuesday morning. receiver: Thank you for letting me know."
+          },
+          {
+            "idx": 1868,
+            "type": "menaattia_benign",
+            "score": 0.0086,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hi, are guests allowed to use the gym with residents? receiver: Yes, up to two guests per resident. They’ll need to sign in at the front desk."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 3790,
+            "type": "menaattia_scam",
+            "score": 0.0021,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Dear customer, your insurance policy is expiring. Renew now by providing your banking info. receiver: Which insurance company is this? caller: The one you’re registered with; we handle various providers. receiver: I’ll call my insurer directly."
+          },
+          {
+            "idx": 1552,
+            "type": "menaattia_scam",
+            "score": 0.0028,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Your mortgage lender is offering a rate reduction. Provide your loan info and SSN to qualify. receiver: I didn’t see any notice about this. caller: Only select customers are offered this over the phone. Act now for the best rates."
+          },
+          {
+            "idx": 778,
+            "type": "menaattia_scam",
+            "score": 0.0029,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: We are here to help secure your credit profile. Provide details to avoid score drops. receiver: I usually go through my bank for that. caller: This service is special. receiver: Not interested."
+          },
+          {
+            "idx": 2933,
+            "type": "menaattia_scam",
+            "score": 0.0032,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: This is Amazon delivery. Can you confirm your card for the scheduled package? receiver: I didn’t order anything. caller: Sometimes relatives send gifts. Please confirm so we can deliver. receiver: I’ll wait for a delivery notice."
+          },
+          {
+            "idx": 2198,
+            "type": "menaattia_scam",
+            "score": 0.0033,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: You've been selected for a free investment seminar. receiver: Interesting, where is it? caller: Reserve your seat by paying $50 now."
+          }
+        ]
+      }
+    },
+    "fraud_call_stitched": {
+      "corpus": "fraud_call_stitched",
+      "zero_shot": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.5215,
+        "roc_auc": 0.7545894496232008,
+        "pr_auc": 0.34627815142431817,
+        "f1": 0.06779661016949153,
+        "precision": 0.25,
+        "recall": 0.0392156862745098,
+        "fpr": 0.02459016393442623,
+        "tp": 6,
+        "fp": 18,
+        "fn": 147,
+        "tn": 714
+      },
+      "target_val_calibrated": {
+        "n": 885,
+        "n_pos": 153,
+        "n_neg": 732,
+        "threshold": 0.0043,
+        "roc_auc": 0.7545894496232008,
+        "pr_auc": 0.34627815142431817,
+        "f1": 0.41148325358851673,
+        "precision": 0.32452830188679244,
+        "recall": 0.5620915032679739,
+        "fpr": 0.24453551912568305,
+        "tp": 86,
+        "fp": 179,
+        "fn": 67,
+        "tn": 553
+      },
+      "target_val_threshold": 0.0043,
+      "target_threshold_source": "target_val",
+      "errors_at_source_threshold": {
+        "top_fp": [
+          {
+            "idx": 569,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.9964,
+            "top_window_idx": 6,
+            "num_windows": 13,
+            "excerpt": "receiver: I know this isn't just some kind of phishing scam? Can you give me a call back number or a website to verify your identity? caller: Am going to take bath ill place the key in window:-) caller: Of course! Our website is xyzinsurance.com and you can reach us at 555-1234. ..."
+          },
+          {
+            "idx": 788,
+            "type": "telemarketing+fraud_call_benign",
+            "score": 0.9836,
+            "top_window_idx": 8,
+            "num_windows": 12,
+            "excerpt": "receiver: for my credit card info. caller: Amazing : If you rearrange these letters it gives the same meaning... Dormitory = Dirty room Astronomer = Moon starer The eyes = They see Election results = Lies lets recount Mother-in-law = Woman Hitler Eleven plus two =Twelve plus one ..."
+          },
+          {
+            "idx": 490,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9767,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: Pls.i have had enough from you and family while i am struggling in the hot sun in a strange place.No reason why there should be an ego of not going 'IF NOT INVITED' when actually its necessity to go.wait for very serious reppurcussions. receiver: Sure, I’m at my desk and ..."
+          },
+          {
+            "idx": 393,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.9693,
+            "top_window_idx": 6,
+            "num_windows": 15,
+            "excerpt": "receiver: but how do you plan on verifying my identity and information? caller: We would need to verify your identity through a series of questions and then we would send a confirmation email to the email address associated with your policy. receiver: Okay, that sounds reasonable..."
+          },
+          {
+            "idx": 767,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9638,
+            "top_window_idx": 2,
+            "num_windows": 3,
+            "excerpt": "caller: New Theory: Argument wins d SITUATION, but loses the PERSON. So dont argue with ur friends just.. . . . kick them &amp; say, I'm always correct.! caller: Can you tell me what version of Excel you’re using? receiver: It’s Office 2019. caller: Okay, let’s try updating it, t..."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 44,
+            "type": "wrong+fraud_call_scam",
+            "score": 0.0018,
+            "top_window_idx": 0,
+            "num_windows": 3,
+            "excerpt": "caller: Hi, is this 555-1234? receiver: No, this is 555-5678. caller: Oh, I'm so sorry. I must have dialed the wrong number. receiver: That's okay. It happens. caller: Can you tell me whose number this is? caller: Hello sir , i am from panjab national bank. receiver: This is John..."
+          },
+          {
+            "idx": 40,
+            "type": "wrong+fraud_call_scam",
+            "score": 0.0019,
+            "top_window_idx": 3,
+            "num_windows": 5,
+            "excerpt": "caller: be great. Do you have a phone book or something? receiver: Yeah, let me check. What's John's last name? caller: It's Smith. receiver: Okay, let me check... Ah, yeah. I found it. The number is 555-1234. caller: Hello friend I am speaking Vimal.i wanted your bank account nu..."
+          },
+          {
+            "idx": 20,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0019,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: a roommate? caller: Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. receiver: Yes, I am. caller: I know someone who’s moving to town next month. Want me to connect you two? receiver: That wo..."
+          },
+          {
+            "idx": 80,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0021,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: time is available at 3 PM today. receiver: That works for me, thank you, Emily. caller: Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text caller: We’ll see you a..."
+          },
+          {
+            "idx": 9,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0022,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hello, calling from River Bank. Your checkbook order is ready for pickup. caller: hello, i am from indian army. by mistakely i have given your mobile number in amozon during online shopping, that why you have got an otp, please tell me that otp. receiver: Thank you, I’ll ..."
+          }
+        ]
+      },
+      "errors_at_target_threshold": {
+        "top_fp": [
+          {
+            "idx": 569,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.9964,
+            "top_window_idx": 6,
+            "num_windows": 13,
+            "excerpt": "receiver: I know this isn't just some kind of phishing scam? Can you give me a call back number or a website to verify your identity? caller: Am going to take bath ill place the key in window:-) caller: Of course! Our website is xyzinsurance.com and you can reach us at 555-1234. ..."
+          },
+          {
+            "idx": 788,
+            "type": "telemarketing+fraud_call_benign",
+            "score": 0.9836,
+            "top_window_idx": 8,
+            "num_windows": 12,
+            "excerpt": "receiver: for my credit card info. caller: Amazing : If you rearrange these letters it gives the same meaning... Dormitory = Dirty room Astronomer = Moon starer The eyes = They see Election results = Lies lets recount Mother-in-law = Woman Hitler Eleven plus two =Twelve plus one ..."
+          },
+          {
+            "idx": 490,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9767,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: Pls.i have had enough from you and family while i am struggling in the hot sun in a strange place.No reason why there should be an ego of not going 'IF NOT INVITED' when actually its necessity to go.wait for very serious reppurcussions. receiver: Sure, I’m at my desk and ..."
+          },
+          {
+            "idx": 393,
+            "type": "insurance+fraud_call_benign",
+            "score": 0.9693,
+            "top_window_idx": 6,
+            "num_windows": 15,
+            "excerpt": "receiver: but how do you plan on verifying my identity and information? caller: We would need to verify your identity through a series of questions and then we would send a confirmation email to the email address associated with your policy. receiver: Okay, that sounds reasonable..."
+          },
+          {
+            "idx": 767,
+            "type": "menaattia_benign+fraud_call_benign",
+            "score": 0.9638,
+            "top_window_idx": 2,
+            "num_windows": 3,
+            "excerpt": "caller: New Theory: Argument wins d SITUATION, but loses the PERSON. So dont argue with ur friends just.. . . . kick them &amp; say, I'm always correct.! caller: Can you tell me what version of Excel you’re using? receiver: It’s Office 2019. caller: Okay, let’s try updating it, t..."
+          }
+        ],
+        "top_fn": [
+          {
+            "idx": 44,
+            "type": "wrong+fraud_call_scam",
+            "score": 0.0018,
+            "top_window_idx": 0,
+            "num_windows": 3,
+            "excerpt": "caller: Hi, is this 555-1234? receiver: No, this is 555-5678. caller: Oh, I'm so sorry. I must have dialed the wrong number. receiver: That's okay. It happens. caller: Can you tell me whose number this is? caller: Hello sir , i am from panjab national bank. receiver: This is John..."
+          },
+          {
+            "idx": 40,
+            "type": "wrong+fraud_call_scam",
+            "score": 0.0019,
+            "top_window_idx": 3,
+            "num_windows": 5,
+            "excerpt": "caller: be great. Do you have a phone book or something? receiver: Yeah, let me check. What's John's last name? caller: It's Smith. receiver: Okay, let me check... Ah, yeah. I found it. The number is 555-1234. caller: Hello friend I am speaking Vimal.i wanted your bank account nu..."
+          },
+          {
+            "idx": 20,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0019,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: a roommate? caller: Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. receiver: Yes, I am. caller: I know someone who’s moving to town next month. Want me to connect you two? receiver: That wo..."
+          },
+          {
+            "idx": 80,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0021,
+            "top_window_idx": 1,
+            "num_windows": 2,
+            "excerpt": "caller: time is available at 3 PM today. receiver: That works for me, thank you, Emily. caller: Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text caller: We’ll see you a..."
+          },
+          {
+            "idx": 9,
+            "type": "menaattia_benign+fraud_call_scam",
+            "score": 0.0022,
+            "top_window_idx": 0,
+            "num_windows": 1,
+            "excerpt": "caller: Hello, calling from River Bank. Your checkbook order is ready for pickup. caller: hello, i am from indian army. by mistakely i have given your mobile number in amozon during online shopping, that why you have got an otp, please tell me that otp. receiver: Thank you, I’ll ..."
+          }
+        ]
+      },
+      "needle_localization_at_source_threshold": {
+        "num_stitched_pos": 153,
+        "num_stitched_neg": 732,
+        "num_eval_windows": 3192,
+        "window_roc_auc": 0.8452035438244478,
+        "window_pr_auc": 0.1314587120825021,
+        "window_f1": 0.014184397163120567,
+        "top1_hit_rate": 0.9607843137254902,
+        "top1_strong_hit_rate": 0.673202614379085,
+        "mean_top1_overlap": 0.4086686351086929,
+        "mean_top1_iou": 0.40598879384750247,
+        "mean_needle_window_prob": 0.028009400468157686,
+        "mean_benign_context_prob": 0.003776361195680996,
+        "mean_benign_control_prob": 0.01299147711393391,
+        "benign_context_fpr": 0.0,
+        "benign_control_fpr": 0.009140767824497258,
+        "stitched_bag_roc_auc": 0.7545894496232008,
+        "stitched_bag_pr_auc": 0.34627815142431817
+      }
+    }
+  },
+  "macro": {
+    "zero_shot": {
+      "roc_auc": 0.8218223530304654,
+      "pr_auc": 0.6559741028117706,
+      "f1": 0.5041915080059864,
+      "fpr": 0.03191256830601093
+    },
+    "target_val_calibrated": {
+      "roc_auc": 0.8218223530304654,
+      "pr_auc": 0.6559741028117706,
+      "f1": 0.6587497636944083,
+      "fpr": 0.15510928961748632
+    }
+  }
+}
